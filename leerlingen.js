@@ -869,7 +869,7 @@ function renderStartTestQuiz(c){
    Gebaseerd op EDUbox Artificiële Intelligentie (VRT/imec/Mediawijs), deel 1
    ════════════════════════════════════════════ */
 
-const m1 = [m1s0, m1s1, m1s2, m1s3, m1s4, m1s5, m1s6, m1s7, m1s_leefwereld, m1s8, m1s9, m1s10];
+const m1 = [m1s0, m1s1, m1s2, m1s3, m1s4, m1s5, m1s6, m1s7, m1s8, m1s9, m1s10];
 
 // Module 1 is de basisintroductie — dit dekt bijna volledig 1e-graadstof
 // ("Ik kan in eigen woorden uitleggen wat AI is", "Ik herken eenvoudige toepassingen").
@@ -1001,7 +1001,11 @@ function m1s3(c){
   c.innerHTML = `
 <div class="s-badge">Stap 4 van 12 · Doe-opdracht</div>
 <h2 class="ch2">Is het <em>AI</em> of niet?</h2>
-<p class="cp">Klik op elke kaart en denk eerst zelf na: gebruikt deze toepassing de 3 elementen van AI (computer + data + algoritme dat patronen herkent), of werkt ze met vaste, vooraf geprogrammeerde regels?</p>
+<div class="aiq-uitleg">
+  <div class="aiq-def ai"><b>AI</b><span>leert uit <strong>data</strong> en herkent zelf <strong>patronen</strong>. Hoe meer voorbeelden, hoe beter het wordt.</span></div>
+  <div class="aiq-def geen"><b>Geen AI</b><span>volgt <strong>vaste regels</strong> die een mens vooraf schreef. Het leert niets bij.</span></div>
+</div>
+<p class="cp"><strong>Vuistregel:</strong> wordt de toepassing slimmer door voorbeelden of door wat jij doet? Dan is het AI. Doet ze altijd exact hetzelfde? Dan niet. Kies bij elke toepassing: AI of geen AI?</p>
 <div id="aig"></div>
 
 <div class="nw">
@@ -1094,8 +1098,15 @@ function m1s7(c){
 
 <p class="cp">Onthoud dit: extreme doemscenario's (AI die "de wereld overneemt") krijgen veel clicks, maar de échte, actuele uitdagingen zijn vaak minder spectaculair — denk aan misinformatie, energieverbruik, en bias. Daar leer je in de volgende modules meer over.</p>
 
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/IiFNxziXjX8" allowfullscreen loading="lazy" title="Kun je ChatGPT het nieuws vragen? (Het Klokhuis over AI #1)"></iframe></div>
-<p class="cp" style="font-size:14px;margin-top:6px;"><strong>Video:</strong> Kun je ChatGPT het nieuws vragen? (Het Klokhuis over AI #1). Waar haalt een chatbot zijn nieuws vandaan, en kan je dat vertrouwen?</p>
+<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/-WDdSiVjBhg" allowfullscreen loading="lazy" title="NOS op 3: Roeit AI ons uit of is het hype?"></iframe></div>
+<p class="cp" style="font-size:14px;margin-top:6px;"><strong>Kijkvraag:</strong> welke beweringen over AI zijn vooral clickbait, en welke risico's zijn echt?</p>
+
+<div class="nx-kader">
+  <p class="nx-kicker">VRT NWS · AI Check</p>
+  <h3 class="ch3">Herken jij echt van nep?</h3>
+  <p class="cp">Met de AI Check test VRT NWS of Vlamingen AI-beelden, -video's en -muziek kunnen onderscheiden van echt materiaal. Bij de eerste editie (voorjaar 2026) deden meer dan 450.000 mensen mee, en slechts 2 procent herkende elke deepfake.</p>
+  <div class="nx-knoppen"><a class="nx-knop" href="https://www.vrt.be/vrtnws/nl/2026/12/11/resultaten-ai-check/" target="_blank" rel="noopener">Bekijk de resultaten ↗</a><a class="nx-knop twee" href="https://www.vrt.be/vrtnws/nl/ai-check/" target="_blank" rel="noopener">Doe zelf de AI Check ↗</a></div>
+</div>
 <div class="nw">
   <button class="sr-btn b" onclick="p1()">← Vorige</button>
   <button class="sr-btn g" onclick="n1()">Volgende: AI in jouw wereld →</button>
@@ -1309,10 +1320,10 @@ function m2s2(c){
 
 <p class="cp">Data worden in een machine gestoken (= input). Er vinden allerlei berekeningen plaats. En ten slotte krijg je een resultaat, de output. We onderscheiden <strong>3 soorten machine learning</strong>: gesuperviseerd leren, ongesuperviseerd leren, en versterkend leren.</p>
 
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/-zmnRz81CNQ" allowfullscreen loading="lazy" title="EDUbox Artificiële Intelligentie — Hoe werken neurale netwerken?"></iframe></div>
+<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/Ok-xpKjKp2g" allowfullscreen loading="lazy" title="Code.org: How AI Works (Engels, met ondertitels)"></iframe></div>
 <div class="ib warn">
   <div class="ib-t">Waar gaat dit over?</div>
-  <div class="ib-b">Deze video toont visueel hoe een neuraal netwerk data verwerkt via lagen van kleine "knopen" — precies het soort black box-verwerking dat je hierboven leerde.</div>
+  <div class="ib-b">In anderhalve minuut zie je hoe een computer leert uit voorbeelden: data erin, patronen zoeken, een voorspelling eruit. Zet de Nederlandse ondertitels aan.</div>
 </div>
 
 <div class="nw">
@@ -1469,10 +1480,10 @@ function m2s7(c){
 
 <p class="cp">Je hoeft de technische details van neurale netwerken niet te kennen. Het belangrijkste om te onthouden: een neuraal netwerk combineert veel kleinere "beslissingen" tot één groot, complex eindresultaat — zoals jouw hersenen ook duizenden kleine signalen combineren om te beslissen "dit is een hond, geen koekje".</p>
 
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/fZ_r7LXsMHs" allowfullscreen loading="lazy" title="EDUbox Artificiële Intelligentie — Toepassingen van AI"></iframe></div>
+<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/-zmnRz81CNQ" allowfullscreen loading="lazy" title="VRT EDUbox: Hoe werken neurale netwerken?"></iframe></div>
 <div class="ib warn">
   <div class="ib-t">Waar gaat dit over?</div>
-  <div class="ib-b">Isaak Vandermaesen (Scivil) toont enkele straffe, concrete toepassingen van deep learning en generatieve AI — een mooie brug naar wat je in Module 3 gaat leren.</div>
+  <div class="ib-b">De EDUbox toont in een kleine twee minuten hoe een neuraal netwerk werkt: veel kleine beslissingen, laag na laag, die samen één groot resultaat geven.</div>
 </div>
 
 <div class="nw">
@@ -1540,57 +1551,58 @@ function m2s8(c){
 }
 
 function m2s_verdieping3(c){
+  const SYS=[
+    ['chat','Chatbot (taalmodel)','Copilot Chat, ChatGPT, Gemini, Claude','Uitleggen, samenvatten, herschrijven, oefenvragen maken.','Kan overtuigend fout zijn en weet niet alles wat recent is.'],
+    ['web','Chatbot die op het web zoekt','Copilot Chat met webzoekfunctie','Actuele informatie, met links naar bronnen.','Open de bron zelf: klopt wat AI erover zegt?'],
+    ['notebook','Notebook met je eigen bronnen','Bv. een notebook in Copilot','Werken met jouw cursus of notities: vragen, quiz, schema.','Het antwoord is zo goed als de bronnen die jij toevoegt.'],
+    ['beeld','Beeldgenerator','Bv. beelden maken in Copilot','Een illustratie of schets maken op basis van een prompt.','Deepfakes en auteursrecht: vermeld dat het AI is.'],
+    ['taal','Vertalen en spraak','Google Translate, DeepL, dicteren, ondertitels','Een tekst vertalen, spraak omzetten in tekst.','Mist soms context, toon of vaktermen.'],
+    ['advies','Aanbevelingssysteem','TikTok, YouTube, Spotify, Netflix','Kiest wat jij te zien of te horen krijgt.','Filterbubbel: je ziet vooral meer van hetzelfde.']
+  ];
+  const TAKEN=[
+    {t:'Vat dit nieuwsartikel samen (je plakt de tekst erin).',a:'chat',f:'Een chatbot vat een tekst die jij geeft goed samen. Controleer of de nuance en de belangrijkste feiten er nog in staan.'},
+    {t:'Zoek recente cijfers over klimaatverandering in België.',a:'web',f:'Je hebt actuele informatie nodig, dus een chatbot die op het web zoekt en bronnen toont. Open die bronnen zelf.'},
+    {t:'Overhoor mij over hoofdstuk 3 van mijn cursus.',a:'notebook',f:'Met je cursus als bron blijft AI bij jouw leerstof. Kijk na of het antwoord echt in je cursus staat.'},
+    {t:'Maak een illustratie voor mijn presentatie.',a:'beeld',f:'Een beeldgenerator. Zet onder het beeld dat het met AI gemaakt is, en kijk of het label van je taak dit toelaat.'},
+    {t:'Vertaal mijn mail naar mijn Duitse uitwisselingspartner.',a:'taal',f:'Een vertaaltool (of een chatbot). Lees na: klopt de toon, en zou je dit zelf zo zeggen?'}
+  ];
   c.innerHTML = `
 <div class="s-badge">Stap 11 van 12 · Verdieping (3e graad)</div>
 <h2 class="ch2">Welk AI-systeem past bij <em>welke taak</em>?</h2>
-<p class="cp">Je zag al 3 soorten machine learning en deep learning. Nu ga je een stap verder: niet elk AI-systeem is voor elke taak even geschikt — en waarom dat zo is, hangt af van het model zelf, de data waarmee het trainde, en de instellingen die eronder zitten.</p>
-
+<p class="cp">AI is niet één ding. Er bestaan verschillende soorten AI-systemen, en elk is goed in iets anders. Eerst zie je wat er allemaal bestaat. Daarna kies je zelf het juiste systeem voor een taak.</p>
+<h3 class="ch3">1. Wat bestaat er?</h3>
+<div class="sys-grid">`+SYS.map(x=>'<div class="sys"><p class="sys-t">'+x[1]+'</p><p class="sys-v">'+x[2]+'</p><p><b>Goed in:</b> '+x[3]+'</p><p><b>Let op:</b> '+x[4]+'</p></div>').join('')+`</div>
 <div class="ib warn">
-  <div class="ib-t">Drie dingen die de output bepalen</div>
-  <div class="ib-b">
-  <strong>1. Het model</strong> — een taalmodel is getraind om tekst te voorspellen, geen beelden. Vraag het om een schilderij te "tekenen" in woorden, en je krijgt een beschrijving, geen afbeelding.<br><br>
-  <strong>2. De trainingsdata</strong> — een model dat vooral Engelstalige teksten zag, presteert zwakker in het Nederlands. Een model getraind vóór 2024 weet niets over gebeurtenissen erna.<br><br>
-  <strong>3. De instellingen</strong> — dezelfde AI kan "voorzichtiger" of "creatiever" ingesteld staan (temperatuur, systeeminstructies). Dat verandert hoe waarschijnlijk hallucinaties zijn.
-  </div>
+  <div class="ib-t">Drie dingen bepalen wat je krijgt</div>
+  <div class="ib-b"><strong>Het model:</strong> een taalmodel maakt tekst, geen foto's. <strong>De trainingsdata:</strong> wat het model nooit zag, kent het niet, zoals nieuws van na de training. <strong>De instellingen:</strong> een snelle modus of een modus die langer nadenkt geeft een ander antwoord.</div>
 </div>
-
-<h3 class="ch3">Doe-opdracht: kies het juiste systeem</h3>
-<p class="cp">Voor elke taak hieronder: welk type AI-systeem zou jij kiezen, en welk risico moet je in gedachten houden?</p>
-
-<div style="background:white; border:1px solid #e0e4f5; border-radius:10px; padding:16px; margin:14px 0;">
-  <p style="font-size:13px; font-weight:800; color:var(--blue); margin-bottom:8px;">Taak 1: "Vat dit nieuwsartikel objectief samen."</p>
-  <textarea class="sr-ta" id="vd3_taak1" style="min-height:60px;" placeholder="Ik zou kiezen voor... want het risico hier is..."></textarea>
-</div>
-
-<div style="background:white; border:1px solid #e0e4f5; border-radius:10px; padding:16px; margin:14px 0;">
-  <p style="font-size:13px; font-weight:800; color:var(--blue); margin-bottom:8px;">Taak 2: "Zoek recente cijfers over klimaatverandering in België."</p>
-  <textarea class="sr-ta" id="vd3_taak2" style="min-height:60px;" placeholder="Ik zou kiezen voor... want het risico hier is..."></textarea>
-</div>
-
-<div class="ib warn">
-  <div class="ib-t">Waarom dit ertoe doet</div>
-  <div class="ib-b">Een gewone chatbot zonder actuele internettoegang kan bij taak 2 makkelijk verouderde of verzonnen cijfers geven — een technische beperking (geen live data) die zich vertaalt naar een concreet risico (foutieve informatie in je werk). Dat soort vertaalslag — van technische beperking naar praktisch risico — is precies wat AI-geletterdheid op dit niveau vraagt.</div>
-</div>
-
+<h3 class="ch3">2. Kies het juiste systeem</h3>
+<p class="cp">Klik bij elke taak het systeem aan dat volgens jou het best past.</p>
+<div id="sys-taken"></div>
+<p class="aiq-score" id="sys-score"></p>
 <div class="nw">
   <button class="sr-btn b" onclick="p2()">← Vorige</button>
-  <button class="sr-btn g" id="vd3btn" onclick="sVerdieping3()">Volgende: kennischeck →</button>
+  <button class="sr-btn g" onclick="n2()">Volgende: kennischeck →</button>
   <span class="nh">Stap 11/12</span>
 </div>`;
-  const ta1 = document.getElementById('vd3_taak1');
-  const ta2 = document.getElementById('vd3_taak2');
-  ta1.value = localStorage.getItem('sr_l_vd3_taak1') || '';
-  ta2.value = localStorage.getItem('sr_l_vd3_taak2') || '';
-  ta1.oninput = ()=>localStorage.setItem('sr_l_vd3_taak1', ta1.value);
-  ta2.oninput = ()=>localStorage.setItem('sr_l_vd3_taak2', ta2.value);
+  const box=c.querySelector('#sys-taken'), sc=c.querySelector('#sys-score'); let juist=0,gedaan=0;
+  TAKEN.forEach((tk,i)=>{
+    const d=document.createElement('div'); d.className='sys-taak';
+    d.innerHTML='<p class="aiq-n">Taak '+(i+1)+': \u201c'+tk.t+'\u201d</p><div class="aiq-k">'+SYS.map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><p class="aiq-f"></p>';
+    d.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{
+      const ok=b.dataset.k===tk.a;
+      d.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.dataset.k===tk.a) x.classList.add('juist');});
+      if(!ok) b.classList.add('fout');
+      d.classList.add(ok?'ok':'nok');
+      d.querySelector('.aiq-f').innerHTML=(ok?'<b>✓ Goed gekozen.</b> ':'<b>✗ Niet de beste keuze.</b> ')+tk.f;
+      gedaan++; if(ok) juist++;
+      sc.innerHTML=gedaan<TAKEN.length?'<b>'+gedaan+' van '+TAKEN.length+'</b> taken gedaan':'<b>'+juist+' van '+TAKEN.length+' goed gekozen.</b> Het juiste systeem kiezen is al de helft van het werk.';
+    };});
+    box.appendChild(d);
+  });
 }
 
-function sVerdieping3(){
-  const v1 = (document.getElementById('vd3_taak1').value||'').trim();
-  const v2 = (document.getElementById('vd3_taak2').value||'').trim();
-  if(v1.length < 10 || v2.length < 10){ alert('Vul beide taken in — dit is de kern van de verdieping.'); return; }
-  n2();
-}
+function sVerdieping3(){ n2(); }
 
 function m2s9(c){
   c.innerHTML = `
@@ -2465,28 +2477,48 @@ function m5s3(c){
 function m5s4(c){
   c.innerHTML = `
 <div class="s-badge">Stap 5 van 11 · Welke tools mag je gebruiken?</div>
-<h2 class="ch2">Goedgekeurde <em>AI-tools</em></h2>
-<p class="cp">Sint-Rembert kiest bewust voor <strong>Microsoft Copilot</strong> als voornaamste AI-tool voor onderwijsdoeleinden. Copilot is geïntegreerd in je schoolaccount, waardoor je gebruik binnen de beveiligde schoolomgeving blijft. Wat je intypt wordt <strong>niet</strong> gebruikt om AI-modellen mee te trainen. Daarnaast staat het officiële beleidskader ook een aantal andere tools toe.</p>
+<h2 class="ch2">Jouw AI-tool op school: <em>Copilot Chat</em></h2>
+<div class="cop-hero">
+  <div>
+    <p class="nx-kicker">Met je Sint-Rembert-account</p>
+    <p class="cop-groot">Op school werk je met <strong>Copilot Chat</strong>, aangemeld met je schoolaccount.</p>
+    <p class="cp">Zie je rechtsboven het <strong>schildje</strong>? Dan werk je in de beveiligde schoolomgeving. Opdrachten en evaluaties gaan altijd uit van Copilot Chat.</p>
+  </div>
+  <svg viewBox="0 0 120 120" class="cop-svg" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#95D600"/><path d="M60 22 L90 34 V60 C90 80 77 93 60 99 C43 93 30 80 30 60 V34 Z" fill="#06038D"/><path d="M46 60 L56 70 L76 50" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<h3 class="ch3">Waarom Copilot?</h3>
+<div class="waarom-grid">
+  <div class="wg"><span class="wg-n">1</span><p class="wg-t">Je gegevens blijven afgeschermd</p><p>Wat je typt, wordt niet gebruikt om AI-modellen te trainen en blijft weg van gewone consumentenapps.</p></div>
+  <div class="wg"><span class="wg-n">2</span><p class="wg-t">Gelijke kansen</p><p>Iedereen heeft dezelfde tool, via school. Je hebt geen betalend abonnement nodig om een opdracht goed te maken.</p></div>
+  <div class="wg"><span class="wg-n">3</span><p class="wg-t">Geregeld door de school</p><p>Copilot Chat is contractueel geregeld en centraal beheerd door de scholengroep.</p></div>
+  <div class="wg"><span class="wg-n">4</span><p class="wg-t">Gemaakt voor jouw leeftijd</p><p>Microsoft stelt Copilot Chat open voor leerlingen vanaf 13 jaar.</p></div>
+</div>
 
+<h3 class="ch3">Waarom is gratis AI eigenlijk niet gratis?</h3>
+<p class="cp">"Als iets gratis is, ben jij het product." Bij AI klopt dat grotendeels. Gratis AI-apps verdienen op drie manieren:</p>
+<div class="gratis-grid">
+  <div class="gr"><p class="wg-t">1. Jij traint het model mee</p><p>In gratis versies worden je vragen, uploads en verbeteringen vaak gebruikt om het model slimmer te maken. Miljoenen gebruikers werken zo gratis mee.</p></div>
+  <div class="gr"><p class="wg-t">2. Je went eraan</p><p>Je leert de app gratis kennen tot hij een gewoonte wordt. Wil je meer of raak je aan een limiet, dan betaal je, of later je werkgever.</p></div>
+  <div class="gr"><p class="wg-t">3. Winkelen en reclame</p><p>AI-bedrijven zoeken manieren om hun dure servers terug te verdienen, zoals aankopen in de chat en gesponsorde suggesties.</p></div>
+</div>
+<div class="ib warn"><div class="ib-t">Daarom Copilot met je schoolaccount</div><div class="ib-b">Bij Copilot Chat met je schoolaccount is het verdienmodel niet jouw data: de school regelt het gebruik en wat je typt, traint het model niet.</div></div>
+
+<h3 class="ch3">En andere AI-tools?</h3>
 <div class="grid2">
   <div class="pane-ok lijst-ok">
-    <div class="lijst-h-ok">✓ Toegestane AI-toepassingen</div>
-    <div>→ Microsoft Copilot for M365 (eerste keuze, met schoolaccount)</div>
-    <div>→ Microsoft Copilot Chat</div>
-    <div>→ Gemini Notebook (zie Module 2)</div>
-    <div>→ Bookwidgets AI</div>
-    <div>→ ChatGPT</div>
-    <div>→ Claude.ai</div>
-    <div>→ Google Gemini</div>
-    <div>→ Gamma.app</div>
+    <div class="lijst-h-ok">✓ Goedgekeurd</div>
+    <div>→ <strong>Copilot Chat</strong> met je schoolaccount: de basis voor iedereen</div>
+    <div>→ Specifieke leertools die je leerkracht gebruikt en die in het <strong>App Wheel</strong> van de school staan</div>
+    <div>→ Staat een tool niet in het App Wheel? Dan is ze niet goedgekeurd.</div>
   </div>
   <div class="pane-nok lijst-nok">
     <div class="lijst-h-nok">Let op</div>
-    <div>→ Bij twijfel: vraag het aan je leerkracht voor je een nieuwe tool gebruikt</div>
-    <div>→ Gebruik nooit tools waarbij je moet betalen zonder toestemming van je ouders</div>
-    <div>→ Enkel Copilot M365 (met je schoolaccount) is volledig veilig voor gevoelige/persoonlijke informatie</div>
+    <div>→ Je opdracht zegt welke tool en welk account je mag gebruiken. Staat er niets? Vraag het vóór je begint.</div>
+    <div>→ Zet nooit gegevens van medeleerlingen, ouders of leerkrachten in een AI-tool, ook niet in Copilot.</div>
+    <div>→ Een gratis app met een privéaccount is nooit de plek voor schooldocumenten.</div>
   </div>
 </div>
+<p class="cp" style="font-size:14px">Bron: Beleidskader AI Sint-Rembert (ontwerpversie 1.3), hoofdstuk 3 en 5.</p>
 
 <div class="nw">
   <button class="sr-btn b" onclick="p5()">← Vorige</button>
@@ -2836,12 +2868,12 @@ function m6s0(c){
   <div class="ib-b">Na deze module krijg je je certificaat. Deze module bevat 3 klasgesprek-stellingen en een <strong>grote afsluitende reflectie</strong> — neem er de tijd voor.</div>
 </div>
 
-<h3 class="ch3">Bekijk: hype of realiteit?</h3>
-<p class="cp">Voor je begint aan de stellingen over AI en de maatschappij: deze video (NOS op 3) plaatst de wildste doemscenario's rond AI in perspectief, en verlegt de focus naar de échte uitdagingen — precies waar deze afsluitende module over gaat.</p>
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/-WDdSiVjBhg" allowfullscreen loading="lazy" title="NOS op 3 — Roeit AI ons uit of is het hype"></iframe></div>
+<h3 class="ch3">Bekijk: heeft school nog zin nu AI bestaat?</h3>
+<p class="cp">Onderzoekers Ike Picone (VUB) en Ruben Verborgh (UGent) bekijken wat AI betekent voor leren en voor school. Een goed vertrekpunt voor de stellingen in deze module.</p>
+<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/y6ZwonkqguY" allowfullscreen loading="lazy" title="Universiteit van Vlaanderen: Heeft school nog zin nu AI bestaat?"></iframe></div>
 
-<p class="cp" style="margin-top:14px;"><strong>Korte vraag:</strong> Wat is volgens jou, na het zien van deze video, het grootste verschil tussen "AI-hype" en een écht risico?</p>
-<textarea class="sr-ta" id="ref_m6video1" style="min-height:60px;" placeholder="Het grootste verschil vind ik..."></textarea>
+<p class="cp" style="margin-top:14px;"><strong>Korte vraag:</strong> Wat moet je volgens jou nog altijd zelf kunnen, ook al bestaat AI?</p>
+<textarea class="sr-ta" id="ref_m6video1" style="min-height:60px;" placeholder="Ik vind dat je zelf moet kunnen..."></textarea>
 
 <div class="nw">
   <button class="sr-btn g" id="m6video1btn" onclick="sM6Video1()">Volgende: AI en jobs →</button>
@@ -3815,7 +3847,7 @@ function rQuiz(con, qs, modN, sk, onComplete, pass){
     S[sk].quizScore = sc; ss();
     const nb = document.getElementById(id+'-n');
     if(ok){ nb.textContent = 'Volgende stap →'; nb.onclick = ()=>onComplete(); }
-    else { nb.textContent = '↺ Probeer opnieuw'; nb.onclick = ()=>{ window['rm'+modN](); document.getElementById('main').scrollTo({top:0}); }; }
+    else { nb.textContent = '↺ Probeer opnieuw'; nb.onclick = ()=>{ wrap.remove(); rQuiz(con, qs, modN, sk, onComplete, pass); try{ con.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }; }
   };
 }
 
@@ -3855,24 +3887,37 @@ function renderStellingenLeerling(containerId, groupKey, stellingen){
 
 function renderAiCards(){
   const items = [
-    {n:'Spamfilter e-mail', ai:true, w:'Machine learning'},
-    {n:'Rekenmachine', ai:false, w:'Vaste regels'},
-    {n:'TikTok "voor jou"-feed', ai:true, w:'Algoritme leert van je gedrag'},
-    {n:'Verkeerslicht op vaste timer', ai:false, w:'Vaste regels'},
-    {n:'Google Translate', ai:true, w:'Taalmodel'},
-    {n:'ChatGPT', ai:true, w:'Groot taalmodel (LLM)'}
+    {n:'Spamfilter in je mailbox', ai:true, w:'Hij leerde uit miljoenen mails welke spam zijn, en herkent dat patroon in nieuwe mails.'},
+    {n:'Rekenmachine', ai:false, w:'Ze voert vaste rekenregels uit. 2 + 2 is altijd 4: ze leert niets bij.'},
+    {n:'Je TikTok-feed \u201cVoor jou\u201d', ai:true, w:'Hij leert uit wat jij en anderen bekijken, en voorspelt wat je wil zien.'},
+    {n:'Verkeerslicht op een vaste timer', ai:false, w:'Het springt op vaste tijden op groen. Die regel stelde een mens vooraf in.'},
+    {n:'Gezichtsherkenning op je gsm', ai:true, w:'Ze leerde gezichten herkennen uit heel veel voorbeelden en herkent het patroon van jouw gezicht.'},
+    {n:'Wekker die om 7 uur afgaat', ai:false, w:'Hij doet altijd hetzelfde, op het uur dat jij instelde.'},
+    {n:'Google Translate', ai:true, w:'Het leerde vertalen uit enorme hoeveelheden vertaalde teksten.'},
+    {n:'Copilot Chat', ai:true, w:'Een taalmodel: het voorspelt woord voor woord het meest waarschijnlijke antwoord, op basis van patronen in tekst.'}
   ];
   const g = document.getElementById('aig');
   if(!g) return;
+  g.className = 'aiq-grid';
+  let juist = 0, gedaan = 0;
+  const score = document.createElement('p'); score.className = 'aiq-score';
+  const zetScore = ()=>{ score.innerHTML = gedaan<items.length ? '<b>'+gedaan+' van '+items.length+'</b> beantwoord' : '<b>'+juist+' van '+items.length+' juist.</b> '+(juist===items.length?'Top, je herkent AI!':'Lees de uitleg bij de blauwe kaarten nog eens.'); };
   items.forEach(it=>{
-    const el = document.createElement('div'); el.className = 'ai-card';
-    el.innerHTML = it.n;
-    el.onclick = ()=>{
-      el.style.background = it.ai ? 'rgba(149,214,0,0.25)' : '#FFFFFF';
-      el.innerHTML = (it.ai?'AI · ':'Geen AI · ')+it.n+' ('+it.w+')';
-    };
+    const el = document.createElement('div'); el.className = 'aiq';
+    el.innerHTML = '<p class="aiq-n">'+it.n+'</p><div class="aiq-k"><button type="button" data-k="1">AI</button><button type="button" data-k="0">Geen AI</button></div><p class="aiq-f"></p>';
+    el.querySelectorAll('button').forEach(b=>{
+      b.onclick = ()=>{
+        const ok = (b.dataset.k==='1') === it.ai;
+        el.querySelectorAll('button').forEach(x=>{ x.disabled = true; if((x.dataset.k==='1')===it.ai) x.classList.add('juist'); });
+        if(!ok) b.classList.add('fout');
+        el.classList.add(ok?'ok':'nok');
+        el.querySelector('.aiq-f').innerHTML = (ok?'<b>✓ Juist.</b> ':'<b>✗ Niet juist.</b> ')+'Dit is '+(it.ai?'AI':'geen AI')+'. '+it.w;
+        gedaan++; if(ok) juist++; zetScore();
+      };
+    });
     g.appendChild(el);
   });
+  g.after(score); zetScore();
 }
 
 /* ════════════════════════════════════════════
@@ -4193,7 +4238,7 @@ function renderJobCheck(){
 const VIDEO_RECAP = {"sosmC2h4LLE": {"o": ["AI zit al in veel apps die je elke dag gebruikt.", "AI leert uit heel veel voorbeelden (data) en zoekt daarin patronen."], "v": "Noem twee apps die jij gebruikt waarin AI zit."}, "w_msvsySbcM": {"o": ["AI kan je helpen studeren, maar als AI het werk doet, leer jij het niet.", "Op een toets sta je er alleen voor: oefen dus zelf."], "v": "Wanneer helpt AI je echt bij het studeren, en wanneer niet?"}, "JL1UrrQPOfk": {"o": ["Een chatbot is geen mens en geen hulpverlener.", "Zit je ergens mee? Praat met iemand die je vertrouwt, zoals de leerlingbegeleiding."], "v": "Waarom kan een chatbot een echte vriend of hulpverlener niet vervangen?"}, "-zmnRz81CNQ": {"o": ["Een neuraal netwerk leert door veel voorbeelden te bekijken en zichzelf telkens bij te sturen.", "Het herkent patronen, maar begrijpt niet zoals een mens."], "v": "Leg in één zin uit hoe een neuraal netwerk leert."}, "fZ_r7LXsMHs": {"o": ["AI wordt gebruikt in zorg, verkeer, muziek, winkels en meer.", "Elke toepassing heeft voordelen én risico's."], "v": "Welke toepassing vind jij het nuttigst, en welke het riskantst?"}, "UD0a-i2EBdE": {"o": ["AI kan stemmen en presentaties nabootsen.", "Mensen hebben het recht om te weten dat iets met AI gemaakt is."], "v": "Zou jij merken dat een AI-stem je programma presenteert?"}, "ctCj3yYuSW4": {"o": ["AI is niet meer weg te denken op school.", "Daarom zijn duidelijke afspraken nodig, zoals de AI-labels."], "v": "Welke afspraak over AI vind jij het belangrijkst?"}, "YvbibGLIJzo": {"o": ["AI kan niet zelf afwegen wat juist of fout is.", "Waarden en normen blijven een keuze van mensen."], "v": "Wie moet beslissen wat een zelfrijdende auto doet bij een ongeluk?"}, "Yft4D4TdPxQ": {"o": ["AI leert uit data van mensen en neemt zo ook vooroordelen (bias) over.", "Kijk na of een resultaat eerlijk is voor iedereen."], "v": "Geef een voorbeeld van bias in AI."}, "0RXV8Omf6pg": {"o": ["Wie AI laat denken in zijn plaats, oefent zelf minder.", "Gebruik AI als oefenpartner, niet als vervanger."], "v": "Bij welke taak laat jij AI soms te veel denkwerk doen?"}, "2bHH6U0UtnA": {"o": ["AI-detectors zijn niet betrouwbaar. Daarom gebruikt Sint-Rembert ze niet.", "Je leerkracht vraagt je liever om je werk uit te leggen."], "v": "Hoe kan jij tonen dat je werk echt van jou is?"}, "-WDdSiVjBhg": {"o": ["Over AI bestaan grote beloftes en grote angsten.", "Kijk kritisch naar wie iets zegt over de toekomst van AI, en waarom."], "v": "Is wat je zag eerder een trend of een hype?"}, "Rswv6FuAZug": {"o": ["AI biedt kansen en heeft risico's.", "Wij beslissen mee hoe we AI gebruiken, bv. met regels zoals de EU AI Act."], "v": "Welk risico van AI vind jij het grootst?"}, "6bvIyaGYGSM": {"o": ["Apps verzamelen veel gegevens over je gedrag om te voorspellen wat je wil.", "Hoe meer je deelt, hoe meer een systeem over je weet."], "v": "Welke gegevens geef jij elke dag weg zonder erbij na te denken?"}, "IiFNxziXjX8": {"o": ["Een chatbot is geen nieuwsbron.", "Check nieuws altijd bij betrouwbare media en kijk naar de datum."], "v": "Waar check jij of een nieuwsbericht klopt?"}, "YwDFFGYf2kw": {"o": ["AI klinkt zeker, ook als het fout is.", "Controleer een antwoord in je cursus of in een betrouwbare bron."], "v": "Hoe controleer jij een antwoord van AI?"}, "fQgoTz3-8qM": {"o": ["AI kan beelden en stemmen namaken (deepfakes).", "Zet nooit foto's van anderen in een AI-tool."], "v": "Waaraan kan je een deepfake herkennen?"}, "LhoMwD0Dk4o": {"o": ["Wat je in een chatbot typt, kan bewaard worden.", "Deel nooit persoonlijke gegevens van jezelf of van anderen."], "v": "Welke informatie deel jij nooit met een chatbot?"}, "9j0q4mof4tw": {"o": ["Gemini Notebook werkt met jouw bronnen en toont waar een antwoord staat.", "Klik op de nummertjes om het na te kijken in je bron."], "v": "Wat is het verschil tussen Gemini Notebook en een gewone chatbot?"}, "lejgVBR6dYs": {"o": ["Een audio-overzicht is handig om te herhalen.", "Noteer daarna zelf de kern: zo onthoud je het beter."], "v": "Wanneer zou jij een audio-overzicht gebruiken om te leren?"}, "mkKXpZN8mqI": {"o": ["De Study and Learn-agent stelt vragen en laat jou denken.", "Antwoord eerst zelf voor je om hulp vraagt."], "v": "Welke prompt uit deze stap probeer jij eerst?"}};
 function voegVideoRecapsToe(root){
   (root||document).querySelectorAll('.yt-wrap iframe').forEach(fr=>{
-    const m=(fr.getAttribute('src')||'').match(/embed\/([A-Za-z0-9_-]+)/); if(!m) return;
+    const m=(fr.getAttribute('src')||fr.getAttribute('data-src')||'').match(/embed\/([A-Za-z0-9_-]+)/); if(!m) return;
     const r=VIDEO_RECAP[m[1]]; const wrap=fr.closest('.yt-wrap');
     if(!r||!wrap||wrap.dataset.recap) return; wrap.dataset.recap='1';
     const d=document.createElement('div'); d.className='video-recap';
