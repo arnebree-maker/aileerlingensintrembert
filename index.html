@@ -440,6 +440,30 @@ details.video-optie[open] .vo-open::before{content:"Dichtvouwen ▴"}
 .vlinks a:hover{border-color:#95D600}
 .vlinks b{display:block}.vlinks span{font-size:.88rem}
 @media (max-width:700px){.nhero,.cop-hero,.cta{grid-template-columns:1fr}.nhero svg{max-width:170px}.cop-svg{max-width:90px}}
+
+/* ===== v16 ===== */
+.video-recap{display:none!important}
+.na-film{border-left:6px solid #95D600;padding:.5rem 0 .3rem 1rem;margin:.9rem 0 .2rem}
+.na-film .nf-t{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 .3rem!important}
+.na-film ol{margin:0;padding-left:1.2rem}.na-film li{margin:.2rem 0;font-weight:600}
+.stel{border:6px solid #95D600;border-radius:28px;padding:1.2rem 1.4rem;margin:0 0 1rem;background:#FFFFFF;color:#06038D}
+.stel-l{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin:0 0 .4rem!important}
+.stel-t{font-size:clamp(1.2rem,2.4vw,1.6rem)!important;font-weight:800!important;line-height:1.3!important;margin:0 0 .8rem!important}
+.stel-s{display:flex;justify-content:space-between;font-weight:800;font-size:.85rem;padding:.4rem 1rem;border-radius:999px;background:linear-gradient(90deg,#06038D,#95D600);margin:0 0 .8rem}
+.stel-s span{color:#FFFFFF}.stel-s span:last-child{color:#06038D}
+details.antw{border:2px solid #D9D9D9;border-radius:20px;padding:.2rem 1rem}
+details.antw>summary{cursor:pointer;font-weight:800;padding:.5rem 0;list-style:none}
+details.antw>summary::before{content:"▸ "}details.antw[open]>summary::before{content:"▾ "}
+details.antw>summary::-webkit-details-marker{display:none}
+details.antw p{margin:.2rem 0 .7rem!important}
+.vgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.vgl-k{border-radius:24px;padding:1rem 1.2rem;background:#06038D;color:#FFFFFF}
+.vgl-k.ml{background:#95D600;color:#06038D}
+.vgl-k p{margin:.25rem 0!important;color:inherit!important}
+.vgl-t{font-weight:800!important;text-transform:uppercase;font-size:.95rem!important}
+.beslis{display:grid;gap:.4rem;margin:.6rem 0 1rem}
+.beslis div{border:2px solid #D9D9D9;border-radius:18px;padding:.6rem 1rem}
+.beslis b{display:inline-block;min-width:5.5rem;font-size:.8rem;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -550,7 +574,8 @@ function bouwStappen(){
     if(n===6){var k=uit.findIndex(function(s){return s.fn==='m6s_gevolgen';});uit.splice(k>=0?k+1:uit.length,0,STAD);}
     STAPPEN[M]=uit.concat([rap(n)]);
   });
-  STAPPEN.M8=MV.concat([{type:'rapport',id:'m8_rapport',titel:'Klaar: maak je rapport'}]);
+  STAPPEN.M8=[MV[0],CE_STAP.ce7_offload,CE_STAP.v_m7_dommer,CE_STAP.ce7_tips].concat(MV.slice(1)).concat([{type:'rapport',id:'m8_rapport',titel:'Klaar: maak je rapport'}]);
+  STAPPEN.M7=[CE_STAP.c7_platform];
 }
 /* ============ KLASVERSIE: één les van ± 50 minuten per module ============
    bord = kort scherm voor het bord · mk = voorspel/peil-vraag · stelling = peiling eens/oneens
@@ -916,14 +941,37 @@ CE_STAP.vrt6={type:'info',id:'vrt6',titel:'Kijk: AI, kunst en de toekomst',html:
 
 /* ============ VIDEO'S: dichtgeklapt, uitvouwen, groot scherm ============ */
 var CPL='https://claude.ai/artifact/GQX2zmT2hskCuEkVa8fPnb';
+
+var REFLECT={
+ 'LjgtORzV4js':['Welke drie dingen heeft een computer nodig om te leren?','Welke app op je gsm leert volgens jou het meest over jou?'],
+ 'Ok-xpKjKp2g':['Wat gebeurt er als je een computer te weinig of slechte voorbeelden geeft?','Leg in je eigen woorden uit wat “trainen” betekent.'],
+ '-zmnRz81CNQ':['Leg in één zin uit hoe een neuraal netwerk leert.','Waarom kan een neuraal netwerk zich vergissen, ook al lijkt het slim?'],
+ 'bkhM4ZLPgmQ':['Waarom kan een taalmodel iets verzinnen dat toch overtuigend klinkt?','Hoe controleer jij een antwoord van een chatbot?'],
+ 'y6ZwonkqguY':['Wat moet je nog altijd zelf kunnen, ook al bestaat AI?','Wat wil jij op school leren dat AI niet voor jou kan doen?'],
+ '2bHH6U0UtnA':['Waarom kan een AI-detector iemand onterecht beschuldigen?','Hoe kan jij tonen dat je werk echt van jou is?'],
+ 'wpGgJG5-Q2o':['Bij welke taak laat jij AI soms te veel denkwerk doen?','Wat ga je voortaan eerst zelf proberen voor je AI gebruikt?'],
+ 'w_msvsySbcM':['Bij welke vragen deed AI het goed, en bij welke niet?','Wanneer helpt AI je echt bij het studeren, en wanneer niet?'],
+ '-WDdSiVjBhg':['Welke bewering over AI vond je vooral clickbait?','Welk echt risico van AI vind jij belangrijker dan de doemscenario’s?'],
+ 'UD0a-i2EBdE':['Zou jij merken dat een AI-stem je programma presenteert?','Moet de radio dit altijd melden? Waarom?'],
+ 'fQgoTz3-8qM':['Waaraan kan je een deepfake herkennen?','Wat doe je als iemand een nepbeeld van jou of een klasgenoot verspreidt?'],
+ 'Yft4D4TdPxQ':['Hoe komen vooroordelen in een AI-systeem terecht?','Geef een voorbeeld van bias in AI uit je eigen leefwereld.'],
+ 'JL1UrrQPOfk':['Waarom kan een chatbot een echte vriend of hulpverlener niet vervangen?','Bij wie kan jij terecht als je met iets zit?'],
+ 'Rswv6FuAZug':['Welk risico van AI vind jij het grootst?','Wat kan jij zelf doen om AI verstandig te gebruiken?'],
+ 'diIZP1wpivI':['Welke foto’s of berichten deel jij publiek?','Vind jij het oké dat een bedrijf die gebruikt om AI te trainen? Waarom (niet)?'],
+ 'iRp8Yxluxok':['Wat haal je weg voor je een tekst in een AI-tool plakt?','Wat is het verschil tussen een gratis account en Copilot met je schoolaccount?'],
+ '9j0q4mof4tw':['Wat is het verschil tussen een notebook met je eigen bronnen en een gewone chatbot?','Voor welk vak zou jij dit willen proberen?']
+};
+/* Deze video's laten we weg: herhalend of minder geschikt voor de 3e graad */
+var SKIPVID=['6bvIyaGYGSM','lejgVBR6dYs','YwDFFGYf2kw','ctCj3yYuSW4','LhoMwD0Dk4o','YvbibGLIJzo','0RXV8Omf6pg','mkKXpZN8mqI'];
+function naFilm(id){var r=REFLECT[id];return r?'<div class="na-film"><p class="nf-t">Na het filmpje · denk na</p><ol>'+r.map(function(q){return '<li>'+q+'</li>';}).join('')+'</ol></div>':'';}
 function ytId(src){var m=String(src||'').match(/embed\/([A-Za-z0-9_-]+)/);return m?m[1]:'';}
 function voSummary(t,meta){return '<summary><span class="vo-play" aria-hidden="true">▶</span><span class="vo-t"><b>'+esc(t)+'</b>'+(meta?'<small>'+esc(meta)+'</small>':'')+'</span><span class="vo-open" aria-hidden="true"></span></summary>';}
 function voKnoppen(src,t){var id=ytId(src);return '<div class="vo-acties"><button type="button" class="tweede vo-groot" data-src="'+src+'" data-titel="'+esc(t)+'">⤢ Groot scherm</button>'+(id?'<a class="tweede" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Open op YouTube ↗</a>':'')+'</div>';}
 function vid(id,titel,duur,bron,uitleg,vraag){
   var src='https://www.youtube.com/embed/'+id;
-  return '<details class="video-optie">'+voSummary(titel,[bron,duur?duur+' min':''].filter(Boolean).join(' · '))+'<div class="vo-body">'+(uitleg?'<p>'+uitleg+'</p>':'')+
-   '<div class="yt-wrap"><iframe data-src="'+src+'" allowfullscreen loading="lazy" title="'+esc(titel)+'"></iframe></div>'+
-   (vraag?'<p style="margin-top:.7rem"><b>Kijkvraag:</b> '+vraag+'</p>':'')+voKnoppen(src,titel)+'</div></details>';}
+  return '<details class="video-optie" open>'+voSummary(titel,[bron,duur?duur+' min':''].filter(Boolean).join(' · '))+'<div class="vo-body">'+(uitleg?'<p>'+uitleg+'</p>':'')+
+   '<div class="yt-wrap"><iframe src="'+src+'" data-src="'+src+'" allowfullscreen loading="lazy" title="'+esc(titel)+'"></iframe></div>'+
+   voKnoppen(src,titel)+(REFLECT[id]?naFilm(id):(vraag?'<div class="na-film"><p class="nf-t">Na het filmpje · denk na</p><ol><li>'+vraag+'</li></ol></div>':''))+'</div></details>';}
 function openTheater(src,titel){
   var t=document.getElementById('theater');
   if(!t){t=document.createElement('div');t.id='theater';t.setAttribute('role','dialog');t.setAttribute('aria-modal','true');
@@ -946,38 +994,22 @@ var VIDEOS=[
   ['LjgtORzV4js','Wat is AI?','1:38','Clipphanger','Snelle, geanimeerde uitleg over hoe computers leren uit data.'],
   ['Ok-xpKjKp2g','How AI Works','1:30','Code.org · Engels, met ondertitels','Hoe machine learning werkt, helder in beeld.'],
   ['-zmnRz81CNQ','Hoe werken neurale netwerken?','1:40','VRT EDUbox','Veel kleine beslissingen die samen één resultaat geven.'],
-  ['bkhM4ZLPgmQ','Hoe werkt ChatGPT? Simpel uitgelegd','7:54','Klaarwerk','Hoe een taalmodel het volgende woord voorspelt, wat tokens zijn en waarom AI soms dingen verzint.'],
-  ['8c-wrPn32Tg','AI-chatbots zijn fantastisch! Maar hoe werkt ChatGPT?','9:15','Tweakers','Dieper onder de motorkap van grote taalmodellen, met aandacht voor desinformatie en risico’s.'],
-  ['sosmC2h4LLE','AI in de praktijk','','VRT EDUbox','Waar AI vandaag al zit in je dagelijks leven.'],
-  ['fZ_r7LXsMHs','Straffe toepassingen van AI','','VRT EDUbox','Isaak Vandermaesen (Scivil) toont wat AI vandaag al kan.'],
-  ['6bvIyaGYGSM','Niet-kunstmatige intelligentie','','Het Klokhuis','']]],
+  ['bkhM4ZLPgmQ','Hoe werkt ChatGPT? Simpel uitgelegd','7:54','Klaarwerk','Hoe een taalmodel het volgende woord voorspelt, wat tokens zijn en waarom AI soms dingen verzint.']]],
  ['AI op school en zelf blijven denken',[
   ['y6ZwonkqguY','Heeft school nog zin nu AI bestaat?','6:44','Universiteit van Vlaanderen','Ike Picone (VUB) en Ruben Verborgh (UGent) over AI in het onderwijs.'],
   ['2bHH6U0UtnA','Kan school zien dat je AI gebruikt?','8:36','NOS Stories','Over AI-detectoren, betrapt worden en waarom scholen hun opdrachten aanpassen.'],
   ['wpGgJG5-Q2o','‘AI en ChatGPT maken ons dommer’','1:43','Nieuwsuur','Hersenprofessor Erik Scherder: wanneer helpt AI je, en wanneer neemt het je denkwerk over?'],
-  ['w_msvsySbcM','Nooit meer gebuisd dankzij AI? Wij deden de test!','','',''],
-  ['0RXV8Omf6pg','Krijgen we dommere studenten door ChatGPT?','','',''],
-  ['ctCj3yYuSW4','ChatGPT na 2 jaar niet meer weg te denken uit het onderwijs','','',''],
-  ['IiFNxziXjX8','Kun je ChatGPT het nieuws vragen?','','Het Klokhuis over AI','Waar haalt een chatbot zijn nieuws vandaan, en kan je dat vertrouwen?'],
-  ['YwDFFGYf2kw','Kun je AI-antwoorden vertrouwen?','','Het Klokhuis over AI','']]],
- ['Ethiek, bias en maatschappij',[
-  ['Yft4D4TdPxQ','Ethiek en bias','4:09','VRT EDUbox · An Jacobs','Hoe vooroordelen in AI terechtkomen.'],
-  ['x2mRoFNm22g','AI: Training Data & Bias','2:41','Code.org · Engels, met ondertitels','Hoe vooroordelen in trainingsdata in de output van AI belanden.'],
-  ['YvbibGLIJzo','Ethische dilemma’s','','VRT EDUbox',''],
-  ['JL1UrrQPOfk','Acid gebruikte ChatGPT als therapeut','','','Kan een chatbot een goede psycholoog zijn?'],
+  ['w_msvsySbcM','Nooit meer gebuisd dankzij AI? Wij deden de test!','','','Een test met AI op examenvragen.']]],
+ ['AI in je leven en in de maatschappij',[
   ['-WDdSiVjBhg','Roeit AI ons uit of is het hype?','','NOS op 3','Doemscenario’s in perspectief, met de focus op de echte uitdagingen.'],
-  ['Rswv6FuAZug','Moeten we ons zorgen maken over AI?','','VRT EDUbox',''],
-  ['UD0a-i2EBdE','MNM-dj ImAIne','','VRT EDUbox',''],
-  ['fQgoTz3-8qM','Mag AI mijn gezicht gebruiken?','','','']]],
+  ['UD0a-i2EBdE','MNM-dj ImAIne','','VRT EDUbox','Een AI-stem presenteert een radioprogramma.'],
+  ['fQgoTz3-8qM','Mag AI mijn gezicht gebruiken?','','','Over deepfakes en jouw beeld.'],
+  ['Yft4D4TdPxQ','Ethiek en bias','4:09','VRT EDUbox · An Jacobs','Hoe vooroordelen in AI terechtkomen.'],
+  ['JL1UrrQPOfk','Acid gebruikte ChatGPT als therapeut','','','Kan een chatbot een goede psycholoog zijn?'],
+  ['Rswv6FuAZug','Moeten we ons zorgen maken over AI?','','VRT EDUbox','']]],
  ['Data en privacy',[
   ['diIZP1wpivI','Meta gaat jouw WhatsApp- en Instafoto’s gebruiken om AI te trainen','0:38','VRT NWS','Gratis apps voeden hun AI met wat jij publiek deelt.'],
-  ['iRp8Yxluxok','Wat mag je in ChatGPT plakken? Zo voorkom je een datalek','2:13','AI doorzien','Wat er met je tekst gebeurt als je op enter drukt, en het verschil tussen een gratis en een zakelijk account.'],
-  ['NpLUBiH33eA','Zijn dit echt de acht gevaren van AI?','0:42','Tante Tech','Factcheck van AI-mythes, en waar je het schuifje uitzet zodat ChatGPT niet traint op je gesprekken.'],
-  ['LhoMwD0Dk4o','Is het gevaarlijk om te chatten met ChatGPT?','','Het Klokhuis over AI','']]],
- ['Studeren met AI',[
-  ['mkKXpZN8mqI','How to use the Study and Learn agent in Copilot','','Engels',''],
-  ['9j0q4mof4tw','NotebookLM uitgelegd','','',''],
-  ['lejgVBR6dYs','Podcast laten genereren met NotebookLM','','','']]]
+  ['iRp8Yxluxok','Wat mag je in ChatGPT plakken? Zo voorkom je een datalek','2:13','AI doorzien','Wat er met je tekst gebeurt als je op enter drukt, en het verschil tussen een gratis en een zakelijk account.']]]
 ];
 var VLINKS=[
  ['Resultaten van de AI Check','VRT NWS, december 2026','https://www.vrt.be/vrtnws/nl/2026/12/11/resultaten-ai-check/'],
@@ -992,25 +1024,24 @@ function videoPagina(){
 }
 function vStap(id,titel,inhoud){CE_STAP[id]={type:'info',id:id,titel:titel,html:inhoud};}
 vStap('v_m1_watis','Kijk: wat is AI?',vid('LjgtORzV4js','Wat is AI?','1:38','Clipphanger','Snelle, geanimeerde uitleg over hoe computers leren uit data.','Welke drie dingen heeft een computer nodig om te leren?'));
-vStap('v_m3_chatgpt','Kijk: hoe schrijft een taalmodel?',vid('bkhM4ZLPgmQ','Hoe werkt ChatGPT? Simpel uitgelegd','7:54','Klaarwerk','Zonder jargon: hoe een taalmodel het volgende woord voorspelt, wat tokens zijn en waarom AI soms dingen verzint.','Waarom kan een taalmodel iets verzinnen dat heel overtuigend klinkt?')+
-  vid('8c-wrPn32Tg','AI-chatbots zijn fantastisch! Maar hoe werkt ChatGPT?','9:15','Tweakers · verdieping','Wie meer wil weten: dieper onder de motorkap, met aandacht voor desinformatie en risico’s.'));
-vStap('v_m4_data','Kijk: wat gebeurt er met je gegevens?','<div class="kaart"><p>Drie korte video’s over wat apps met jouw gegevens doen. Samen nog geen vier minuten.</p></div>'+
+vStap('v_m3_chatgpt','Kijk: hoe schrijft een taalmodel?',vid('bkhM4ZLPgmQ','Hoe werkt ChatGPT? Simpel uitgelegd','7:54','Klaarwerk','Zonder jargon: hoe een taalmodel het volgende woord voorspelt, wat tokens zijn en waarom AI soms dingen verzint.','Waarom kan een taalmodel iets verzinnen dat heel overtuigend klinkt?')
+  );
+vStap('v_m4_data','Kijk: wat gebeurt er met je gegevens?','<div class="kaart"><p>Twee korte video’s over wat apps met jouw gegevens doen. Samen nog geen drie minuten.</p></div>'+
   vid('diIZP1wpivI','Meta gaat jouw WhatsApp- en Instafoto’s gebruiken om AI te trainen','0:38','VRT NWS','Gratis apps voeden hun AI met wat jij publiek deelt.')+
   vid('iRp8Yxluxok','Wat mag je in ChatGPT plakken? Zo voorkom je een datalek','2:13','AI doorzien','Wat er met je tekst gebeurt als je op enter drukt, en het verschil tussen een gratis en een zakelijk account.','Wat haal je weg voor je een tekst in een AI-tool plakt?')+
-  vid('NpLUBiH33eA','Zijn dit echt de acht gevaren van AI?','0:42','Tante Tech','Factcheck van AI-mythes, en waar je instelt dat ChatGPT niet traint op je gesprekken.')+
   '<div class="kaart groen"><p><b>Op school:</b> met Copilot Chat en je schoolaccount wordt wat je typt niet gebruikt om AI te trainen. Meer daarover in module 5.</p></div>');
 vStap('v_m4_bias','Kijk: vooroordelen in trainingsdata',vid('x2mRoFNm22g','AI: Training Data & Bias','2:41','Code.org · Engels, met ondertitels','Hoe vooroordelen in de trainingsdata in de output van AI belanden.','Wie kiest de data waarmee een AI leert, en wat kan daarbij misgaan?'));
 vStap('v_m5_gebuisd','Kijk: nooit meer gebuisd dankzij AI?',vid('w_msvsySbcM','Nooit meer gebuisd dankzij AI? Wij deden de test!','','','Een test met AI op examenvragen.','Let op welke vragen AI goed aankon, en waar het de mist inging. Dat verschil is precies waarom niet elke opdracht hetzelfde label krijgt.'));
 vStap('v_m7_dommer','Kijk: maakt AI ons dommer?',vid('wpGgJG5-Q2o','‘AI en ChatGPT maken ons dommer’','1:43','Nieuwsuur','Hersenprofessor Erik Scherder waarschuwt voor te veel uitbesteden aan AI.','Wanneer helpt AI je vooruit, en wanneer neemt het je eigen denkwerk over?'));
-CE_STAP.c7_platform={type:'info',id:'c7_platform',titel:'Oefen op het Copilot-leerplatform',html:
-  '<div class="cta" style="margin-top:0"><div><p class="kicker">Belangrijk</p><h3>Hier leer je echt werken met AI</h3><p>Op het Copilot-leerplatform van Sint-Rembert oefen je stap voor stap met Copilot Chat en je schoolaccount. Hou het open naast deze module.</p></div><a class="hoofd" href="'+CPL+'" target="_blank" rel="noopener">Open het leerplatform ↗</a></div>'};
+CE_STAP.c7_platform={type:'info',id:'c7_platform',eind:true,titel:'Copilot Chat: studeren en leren',html:
+  '<div class="cta" style="margin-top:0"><div><p class="kicker">Copilot-leerplatform</p><h3>Hier leer je echt werken met AI</h3><p>Deze module volg je op het Copilot-leerplatform van Sint-Rembert. Je oefent er stap voor stap met Copilot Chat en je schoolaccount.</p></div><a class="hoofd" href="'+CPL+'" target="_blank" rel="noopener">Open het leerplatform ↗</a></div>'};
 CE_STAP.ce4_risicos.html+=vid('JL1UrrQPOfk','Acid gebruikte ChatGPT als therapeut','','','Een bekende YouTuber vertelde dat hij ChatGPT als therapeut gebruikte. Een chatbot is geen psycholoog: hij is niet opgeleid, herkent geen crisis en bevestigt soms net wat je al denkt.','Welke van de drie risico’s hierboven herken je in dit verhaal?');
-[['M1','m1s2','v_m1_watis'],['M3','m3s1','v_m3_chatgpt'],['M4','m4s5','v_m4_data'],['M4','m4s6','v_m4_bias'],['M5','m5s3','v_m5_gebuisd']].forEach(function(x){var p=CE_PLAN[x[0]]=CE_PLAN[x[0]]||{};p[x[1]]=(p[x[1]]||[]).concat([x[2]]);});
+[['M1','m1s2','v_m1_watis'],['M3','m3s1','v_m3_chatgpt'],['M4','m4s5','v_m4_data'],['M5','m5s3','v_m5_gebuisd']].forEach(function(x){var p=CE_PLAN[x[0]]=CE_PLAN[x[0]]||{};p[x[1]]=(p[x[1]]||[]).concat([x[2]]);});
 
 
 var TITELS={};
 function titelDia(m){return {type:'titel',id:'titel_'+m.id,titel:''};}
-function zetGraad(g){if(window.__zetGraad)window.__zetGraad(3);bouwStappen();bouwKlas();}
+function zetGraad(g){if(window.__zetGraad)window.__zetGraad(3);bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];}
 
 /* ============ OPSLAG ============ */
 function lees(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
@@ -1027,7 +1058,7 @@ function lBewaar(d){schrijf(sleutel(),d);}
 function antwoord(id,v){var d=lData();if(v===undefined)return d.a[id];d.a[id]=v;lBewaar(d);}
 function bewaarPos(){var d=lData(),m=S.mods[S.mi];if(m)d.pos[m.id]=S.si;lBewaar(d);}
 function stappenVan(id){return (S.rol==='lk'?KLAS[id]:STAPPEN[id])||[];}
-var KORT={M1:'Wat AI is, waar je het tegenkomt en waar het fout loopt.',M2:'Van vaste regels tot deep learning: hoe AI leert.',M3:'Tekst en beeld maken met AI, en sterk prompten.',M4:'Bias, deepfakes, privacy en energie.',M5:'De AI-labels en de afspraken op school.',M8:'Transparant werken: AI vermelden, stap voor stap, en de link met het hoger onderwijs.',M6:'Jobs, regels, trends en jouw visie op AI.',M7:'Studeren met Copilot Chat, met praktische oefeningen en het Copilot-leerplatform.'};
+var KORT={M1:'Wat AI is, waar je het tegenkomt en waar het fout loopt.',M2:'Van vaste regels tot deep learning: hoe AI leert.',M3:'Tekst en beeld maken met AI, en sterk prompten.',M4:'Bias, deepfakes, privacy en energie.',M5:'De AI-labels en de afspraken op school.',M8:'Transparant werken: AI vermelden, stap voor stap, en de link met het hoger onderwijs.',M6:'Jobs, regels, trends en jouw visie op AI.',M7:'Oefenen op het Copilot-leerplatform: studeren en leren met Copilot Chat.'};
 
 /* ============ START ============ */
 var ICO_LK='<svg class="icoon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#06038D"/><rect x="12" y="14" width="28" height="18" rx="4" fill="#fff"/><rect x="16" y="18" width="12" height="3" rx="1.5" fill="#95D600"/><rect x="16" y="24" width="18" height="3" rx="1.5" fill="#06038D"/><rect x="22" y="34" width="8" height="6" fill="#fff"/></svg>';
@@ -1081,7 +1112,7 @@ function overzicht(){
   app.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){S.mi=+b.dataset.m;S.si=lData().pos[S.mods[S.mi].id]||0;openModule();};});
   app.querySelectorAll('[data-opnieuw]').forEach(function(b){b.onclick=function(){S.mi=+b.dataset.opnieuw;S.si=0;bewaarPos();openModule();};});
 }
-function openModule(){ if(S.rol==='lk'){toonStap();} else if(S.si===0) moduleIntro(); else toonStap(); }
+function openModule(){ if(S.mods[S.mi]&&S.mods[S.mi].id==='M7'){S.si=0;toonStap();return;} if(S.rol==='lk'){toonStap();} else if(S.si===0) moduleIntro(); else toonStap(); }
 function moduleIntro(){
   var m=S.mods[S.mi];huidigeStap=null;nav('mod:'+m.id);kruimel(['Modules','Module '+(MODULES.indexOf(m)+1)+' · '+m.titel,'Inleiding']);
   app.innerHTML='<div class="topbalk">'+rolBadge()+'</div>'+
@@ -1106,10 +1137,11 @@ function toonStap(){
   h+=(stap.titel?'<h2>'+esc(stap.titel)+'</h2>':'')+'<div id="inhoud"></div>';
   if(stap.lk&&stap.lk.vragen.length) h+='<div class="kaart twijfel"><h3>Denk hierover na</h3><ol>'+stap.lk.vragen.map(function(v){return '<li>'+esc(v)+'</li>';}).join('')+'</ol></div>';
   h+='<div class="knoprij"><button class="tweede" id="vorige"'+(S.si===0?' disabled':'')+'>← Vorige</button>'+
-     (stap.type==='rapport'?'':'<button class="hoofd" id="volgende">Volgende →</button>')+
+     (stap.type==='rapport'||stap.eind?'':'<button class="hoofd" id="volgende">Volgende →</button>')+
      '<button class="tweede" id="pauze">Mijn modules</button></div>';
   app.innerHTML=h;
   RENDER[stap.type](document.getElementById('inhoud'),stap);
+  if(stap.eind){var dk=lData();if(dk.klaar.indexOf(m.id)<0){dk.klaar.push(m.id);lBewaar(dk);}}
   document.getElementById('vorige').onclick=function(){if(stap.bijVerlaten)stap.bijVerlaten();if(S.si>0){S.si--;bewaarPos();toonStap();top();}};
   var v=document.getElementById('volgende');
   if(v) v.onclick=function(){
@@ -1292,7 +1324,7 @@ function toonPagina(k,terug){
   document.getElementById('pterug').onclick=terug||function(){S.rol?overzicht():start();};top();
 }
 var Live={aan:false,rol:null,volg:false};function liveIndienen(){}
-bouwStappen();bouwKlas();
+bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];
 var huidigeStap=null;
 
 /* ============ STAPTYPES ============ */
@@ -1491,13 +1523,26 @@ RENDER.site=function(el,stap){
   w.querySelectorAll('.nw,.s-badge,.opt-badge').forEach(function(x){x.remove();});
   w.querySelectorAll('.yt-wrap').forEach(function(v){
     if(v.closest('details.video-optie'))return;
-    var fr=v.querySelector('iframe'),tt=fr?fr.title:'Video';
-    if(fr){fr.dataset.src=fr.getAttribute('src')||'';fr.removeAttribute('src');}
-    var d=document.createElement('details');d.className='video-optie';
+    var fr=v.querySelector('iframe'),tt=fr?fr.title:'Video',vid0=ytId(fr?fr.getAttribute('src'):'');
+    if(SKIPVID.indexOf(vid0)>-1){
+      var na=v.nextElementSibling;if(na&&/Video:|Waar gaat dit over|Samenvatting/.test(na.textContent||''))na.remove();
+      var voor=v.previousElementSibling;if(voor&&voor.tagName==='P'&&/video/i.test(voor.textContent||'')){var v2=voor.previousElementSibling;voor.remove();voor=v2;}
+      if(voor&&voor.tagName==='H3'&&/^Bekijk/i.test((voor.textContent||'').trim()))voor.remove();
+      v.remove();return;}
+    if(fr){fr.dataset.src=fr.getAttribute('src')||'';}
+    var d=document.createElement('details');d.className='video-optie';d.open=true;
     d.innerHTML=voSummary(tt.replace(/^EDUbox Artificiële Intelligentie — /,'VRT EDUbox: '),'');
     var body=document.createElement('div');body.className='vo-body';
     v.parentNode.insertBefore(d,v);d.appendChild(body);body.appendChild(v);
-    body.insertAdjacentHTML('beforeend',voKnoppen(fr?fr.dataset.src:'',tt));
+    body.insertAdjacentHTML('beforeend',voKnoppen(fr?fr.dataset.src:'',tt)+naFilm(vid0));
+  });
+  /* discussievragen als stellingen, antwoord om uit te vouwen */
+  w.querySelectorAll('.disc-card').forEach(function(k,i){
+    var q=k.querySelector('.disc-q'),a=k.querySelector('.disc-a');if(!q)return;
+    var t=(q.innerHTML||'').replace(/^\s*\d+\.\s*/,'');
+    k.className='stel';
+    k.innerHTML='<p class="stel-l">Stelling '+(i+1)+'</p><p class="stel-t">'+t+'</p><div class="stel-s"><span>Oneens</span><span>Eens</span></div>'+
+      (a?'<details class="antw"><summary>Bekijk mogelijke antwoorden</summary><p>'+a.innerHTML+'</p></details>':'');
   });
   stap.verplicht=function(){
     if(w.querySelector('.qc')&&!w.querySelector('.q-score.pass')){stap.melding='Maak eerst de kennischeck, en slaag.';return false;}

@@ -869,7 +869,7 @@ function renderStartTestQuiz(c){
    Gebaseerd op EDUbox Artificiële Intelligentie (VRT/imec/Mediawijs), deel 1
    ════════════════════════════════════════════ */
 
-const m1 = [m1s0, m1s1, m1s2, m1s3, m1s4, m1s5, m1s6, m1s7, m1s8, m1s9, m1s10];
+const m1 = [m1s0, m1s1, m1s2, m1s3, m1s4, m1s5, m1s7, m1s8, m1s9, m1s10];
 
 // Module 1 is de basisintroductie — dit dekt bijna volledig 1e-graadstof
 // ("Ik kan in eigen woorden uitleggen wat AI is", "Ik herken eenvoudige toepassingen").
@@ -1049,16 +1049,16 @@ function m1s5(c){
 <div class="s-badge">Stap 6 van 12 · Discussie</div>
 <h2 class="ch2">Wat denk <em>jij</em>?</h2>
 <div class="disc-card">
-  <div class="disc-q">1. dj ImAIne presenteerde een week lang een radioprogramma zonder dat de echte dj aanwezig was. Zou jij dit oké vinden als luisteraar, zolang het duidelijk vermeld wordt?</div>
-  <div class="disc-a">Er is geen goed of fout antwoord. Belangrijk is vaak de transparantie: zolang luisteraars weten dat het om een AI-stem gaat, ervaren de meeste mensen dit als minder problematisch dan wanneer het verborgen wordt gehouden.</div>
+  <div class="disc-q">Een AI-dj mag een radioprogramma presenteren, zolang het duidelijk vermeld wordt.</div>
+  <div class="disc-a">Er is geen goed of fout antwoord. Belangrijk is vaak de transparantie: zolang luisteraars weten dat het om een AI-stem gaat, vinden de meeste mensen het minder erg dan wanneer het verborgen wordt. Denk ook aan de echte dj: wat betekent dit voor haar job en haar stem?</div>
 </div>
 <div class="disc-card">
-  <div class="disc-q">2. Instagram "leert" wat jij graag ziet, om je langer op het platform te houden. Vind je dit vooral handig, of vooral verontrustend?</div>
-  <div class="disc-a">Beide zijn waar: het is handig omdat je relevante content ziet, maar verontrustend omdat het platform je gedrag stuurt zonder dat je het altijd beseft — en je betaalt ervoor met je data en aandacht.</div>
+  <div class="disc-q">Dat Instagram leert wat ik graag zie, is vooral handig.</div>
+  <div class="disc-a">Beide kanten kloppen: het is handig omdat je relevante berichten ziet, maar het platform stuurt ook je gedrag zonder dat je het altijd beseft. Het wil je zo lang mogelijk laten scrollen, en je betaalt met je data en je aandacht.</div>
 </div>
 <div class="disc-card">
-  <div class="disc-q">3. Bedenk zelf: in welke apps of toestellen die je dagelijks gebruikt, zit vermoedelijk AI verwerkt die je nog niet had genoemd?</div>
-  <div class="disc-a">Denk aan: automatische ondertiteling, spellingcontrole, gezichtsherkenning om foto's te sorteren, aanbevelingen op YouTube of TikTok, navigatie-apps die files voorspellen.</div>
+  <div class="disc-q">Er zit veel meer AI in mijn gsm dan ik denk.</div>
+  <div class="disc-a">Waarschijnlijk wel. Denk aan automatische ondertitels, spellingcontrole, gezichtsherkenning om foto's te sorteren, aanbevelingen op YouTube of TikTok, en navigatie-apps die files voorspellen.</div>
 </div>
 
 <div class="nw">
@@ -1263,34 +1263,31 @@ function m2s0(c){
 function m2s1(c){
   c.innerHTML = `
 <div class="s-badge">Stap 2 van 12 · Fase 1: Procedurele AI</div>
-<h2 class="ch2">Hoe werkt <em>procedurele</em> AI?</h2>
-<p class="cp">Bij procedurele AI volgt een computer de eenvoudige instructies van een duidelijk stappenplan. Eerst doe je stap 1, dan stap 2, enzovoort.</p>
+<h2 class="ch2">Procedurele AI: <em>een mens schrijft alle regels</em></h2>
+<p class="cp">De eerste computerprogramma's die men "AI" noemde, leerden niets zelf. Een mens bedacht vooraf <strong>alle regels</strong>, en de computer volgde ze stap voor stap. Zoals een recept of een Ikea-handleiding: <strong>als</strong> dit, <strong>dan</strong> dat.</p>
 
-<div style="background: #FFFFFF; padding: 14px; border-radius: 8px; margin: 16px 0;">
-<div style="display:flex; gap:16px; align-items:center; justify-content:space-around; flex-wrap:wrap;">
-  <div style="text-align:center;"><div style="font-size:32px;"></div><div style="font-size:11px; font-weight:700; color:#06038D;">Schaakcomputer</div></div>
-  <div style="text-align:center;"><div style="font-size:32px;"></div><div style="font-size:11px; font-weight:700; color:#06038D;">Spamfilter</div></div>
-  <div style="text-align:center;"><div style="font-size:32px;"></div><div style="font-size:11px; font-weight:700; color:#06038D;">Simpele chatbots</div></div>
-</div>
+<div class="vgl">
+  <div class="vgl-k"><p class="vgl-t">Procedurele AI</p><p><strong>Een mens</strong> schrijft de regels.</p><p>De computer volgt ze.</p><p>Nieuwe situatie? Dan moet een mens een nieuwe regel toevoegen.</p></div>
+  <div class="vgl-k ml"><p class="vgl-t">Machine learning (volgende stap)</p><p>De mens geeft <strong>voorbeelden</strong>.</p><p>De computer zoekt <strong>zelf</strong> de regels.</p><p>Nieuwe situatie? Met meer voorbeelden leert hij bij.</p></div>
 </div>
 
-<h3 class="ch3">Hoe "denkt" een schaakcomputer vooruit?</h3>
-<p class="cp">Een klassieke schaakcomputer is een mooi voorbeeld van procedurele AI in actie. Voor elke zet die hij overweegt, tekent hij in gedachten een soort boompje: "als ik hier zet, kan mijn tegenstander daarop reageren met A, B of C — en op elk van die reacties kan ík dan weer reageren met..." Dat boompje van mogelijke zetten en tegenzetten wordt al snel enorm groot.</p>
-<p class="cp">De computer doorloopt dat hele boompje en kent aan elke uiteindelijke stelling een score toe: goed voor hem, of goed voor de tegenstander. Vervolgens redeneert hij terug: hij gaat ervan uit dat hijzelf steeds de beste zet voor zichzelf kiest, en dat zijn tegenstander steeds de beste zet vóór zichzelf (dus de slechtste voor de computer) zal kiezen. Zo rolt er, helemaal volgens vaste regels, één beste zet uit — geen giswerk, puur stap-voor-stap doorrekenen. Bij eenvoudige spelletjes zoals boter-kaas-en-eieren kan een computer op deze manier zelfs nooit meer verliezen.</p>
-
-<h3 class="ch3">Doe-opdracht: onderscheid zombie van mens</h3>
-<p class="cp">Stel je voor: je moet een computer leren om zombies van mensen te onderscheiden <strong>volgens een vaste procedure</strong> — dus met vaste vragen in een vaste volgorde, zoals een beslisboom:</p>
-
-<div style="background: white; border-radius: 8px; padding: 16px; margin: 16px 0; border: 1px solid #e0e4f5; font-size:12px; color:#06038D; line-height:2;">
-Huidskleur natuurlijk? → Nee → <strong>Zombie</strong><br>
-✓ Huidskleur natuurlijk? → Ja → volgende vraag: Ogen normaal?<br>
-&nbsp;&nbsp;&nbsp;Ogen leeg? → Ja → volgende vraag: Schedel zichtbaar?<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hersenen zichtbaar? → Ja → <strong>Zombie</strong> / Nee → <strong>Mens</strong><br>
-&nbsp;&nbsp;&nbsp;✓ Ogen normaal? → Ja → volgende vraag: Bloedvijm van de mond?<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bloedvijm zichtbaar? → Ja → <strong>Zombie</strong> / Nee → <strong>Mens</strong>
+<div class="ib warn">
+  <div class="ib-t">Is dat dan AI of niet?</div>
+  <div class="ib-b">Vroeger noemde men dit AI, omdat de computer slim leek. Vandaag bedoelen we met AI meestal systemen die <strong>zelf leren uit data</strong>, zoals je in module 1 zag. Daarom telde de rekenmachine daar als "geen AI".</div>
 </div>
 
-<p class="cp">Je zal merken: dit werkt goed <strong>zolang elke situatie exact past</strong> in het vaste stappenplan. Maar dit is een nadeel van procedurele AI: het is geen flexibel systeem. Als er iets nieuws bijkomt — een half-mens-half-zombie, of een mens met griep — dan weet het systeem niet hoe het ermee moet omgaan.</p>
+<h3 class="ch3">Voorbeelden</h3>
+<p class="cp">Een klassieke <strong>schaakcomputer</strong> rekent alle mogelijke zetten door met vaste regels en kiest de beste. Een <strong>keuzemenu aan de telefoon</strong> ("druk 1 voor ...") volgt een vast stappenplan. Bij <strong>boter-kaas-en-eieren</strong> kan zo'n programma zelfs nooit verliezen.</p>
+
+<h3 class="ch3">Probeer het: zombie of mens?</h3>
+<p class="cp">Een mens schreef deze twee regels voor de computer:</p>
+<div class="beslis">
+  <div><b>Regel 1</b> Is de huid groen of grijs? → <strong>Zombie</strong></div>
+  <div><b>Regel 2</b> Zijn de ogen leeg? → <strong>Zombie</strong></div>
+  <div><b>Anders</b> → <strong>Mens</strong></div>
+</div>
+<p class="cp"><strong>Wat zegt de computer over een mens met griep en een grijze huid?</strong></p>
+<details class="antw"><summary>Bekijk het antwoord</summary><p>"Zombie!" De computer volgt blind regel 1. Aan griep had de mens die de regels schreef niet gedacht. Dat is het grote nadeel van procedurele AI: <strong>niet flexibel</strong>. Elke uitzondering moet iemand vooraf voorzien.</p></details>
 
 <div class="nw">
   <button class="sr-btn b" onclick="p2()">← Vorige</button>
