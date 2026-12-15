@@ -517,7 +517,8 @@ var MODULES=[
   {id:'M5',letter:'E',titel:'AI op school: de AI-labels',duur:'± 50 min',klaar:true},
   {id:'M8',letter:'H',titel:'Jouw werk, jouw verantwoordelijkheid',duur:'± 50 min',klaar:true},
   {id:'M6',letter:'F',titel:'AI in de maatschappij',duur:'± 50 min',klaar:true},
-  {id:'M7',letter:'G',titel:'Copilot Chat: studeren en leren',duur:'± 50 min',klaar:true}
+  {id:'M7',letter:'G',titel:'Copilot Chat: studeren en leren',duur:'± 50 min',klaar:true},
+  {id:'M9',letter:'I',titel:'Eindopdracht: onderzoeken met AI',duur:'± 2 lesuren + groepswerk',klaar:true}
 ];
 
 /* Leerdoelen, afgeleid van de rode draden van de 3e graad in de leerlijn (na te kijken) */
@@ -529,6 +530,7 @@ var DOELEN={
   M5:['Ik vraag zelf naar de afspraken en weet dat gebruik buiten de afspraken een onregelmatigheid is.','Ik gebruik Copilot met mijn schoolaccount en zet er geen gegevens van mezelf of anderen in.','Ik weet dat AI-detectie nooit sluitend bewijs is, en kan mijn werk mondeling toelichten.'],
   M8:['Ik ben verantwoordelijk voor mijn werk en maak mijn AI-gebruik zichtbaar.','Ik documenteer mijn AI-gebruik: tool, prompts, wat ik aanpaste en hoe ik controleerde, en verwijs naar AI zoals naar een bron.','Ik kan mijn werk mondeling toelichten, zoals in het hoger onderwijs.'],
   M6:['Ik reflecteer genuanceerd over de gevolgen van AI voor mijn studie en toekomstig beroep.','Ik onderscheid trends en hypes, en ken het doel van de EU AI Act.','Ik verdedig een eigen, onderbouwde visie op AI.'],
+  M9:['Ik werk in groep aan een onderzoek met AI en verdedig onze keuzes.','Ik houd een AI-logboek bij en controleer AI-output met betrouwbare bronnen.','Ik leg in een procesgesprek uit hoe ons werk tot stand kwam en wat ik zelf deed.'],
   M7:['Ik gebruik Copilot Chat als studiepartner: samenvatten, mezelf overhoren en feedback krijgen.','Ik werk iteratief: ik vraag door en stuur bij, ook als \u201cProbeer opnieuw\u201d niet werkt.','Ik gebruik een notebook om met mijn eigen bronnen te studeren, en weet wat er wel en niet in mag.']
 };
 
@@ -574,8 +576,9 @@ function bouwStappen(){
     if(n===6){var k=uit.findIndex(function(s){return s.fn==='m6s_gevolgen';});uit.splice(k>=0?k+1:uit.length,0,STAD);}
     STAPPEN[M]=uit.concat([rap(n)]);
   });
-  STAPPEN.M8=[MV[0],CE_STAP.ce7_offload,CE_STAP.v_m7_dommer,CE_STAP.ce7_tips].concat(MV.slice(1)).concat([{type:'rapport',id:'m8_rapport',titel:'Klaar: maak je rapport'}]);
+  STAPPEN.M8=[MV[0],CE_STAP.ce7_offload,CE_STAP.v_m7_dommer,CE_STAP.ce7_tips,CE_STAP.x_metzonder].concat(MV.slice(1)).concat([{type:'rapport',id:'m8_rapport',titel:'Klaar: maak je rapport'}]);
   STAPPEN.M7=[CE_STAP.c7_platform];
+  STAPPEN.M9=M9.concat([{type:'rapport',id:'m9_rapport',titel:'Klaar: maak je rapport'}]);
 }
 /* ============ KLASVERSIE: één les van ± 50 minuten per module ============
    bord = kort scherm voor het bord · mk = voorspel/peil-vraag · stelling = peiling eens/oneens
@@ -810,7 +813,7 @@ var C7={
  c7_waar:{type:'info',id:'c7_waar',titel:'Waar werk je?',html:
   '<div class="grid"><div class="kaart groen"><h3>✓ Copilot Chat</h3><p>Met je <b>schoolaccount</b>. Zie je bovenaan het schild? Dan werk je in de beveiligde schoolomgeving. Je cursus mag erin, namen en punten niet.</p></div>'+
   '<div class="kaart niet"><h3>✗ Teach</h3><p>De Teach-module is <b>enkel voor leerkrachten</b>. Als leerling heb je ze niet. Alles in deze module werkt met gewone Copilot Chat.</p></div>'+
-  '<div class="kaart twijfel"><h3>? Gemini Notebook</h3><p>Een extra studietool van Google. Verderop leer je hem kennen. <b>Vraag eerst of je leerkracht hem toelaat.</b></p></div></div>'},
+  '<div class="kaart twijfel"><h3>? Copilot Notebook</h3><p>Copilot heeft ook notebooks om met je eigen bronnen te studeren. Die testen we nog op school.</p></div></div>'},
  c7_vier:{type:'info',id:'c7_vier',titel:'Geef Copilot vier dingen',html:
   '<div class="grid"><div class="kaart"><h3>1. Doel</h3><p>Wat wil je bereiken? Begrijpen, oefenen, samenvatten?</p></div><div class="kaart"><h3>2. Context</h3><p>Welk vak, welk jaar, welke toets?</p></div><div class="kaart"><h3>3. Bron</h3><p>Je cursus of je eigen notities.</p></div><div class="kaart"><h3>4. Verwachting</h3><p>Hoe lang, welke vorm, welk niveau?</p></div></div>'+
   '<div class="kaart twijfel"><p>Ontbreekt context? Dan vult Copilot zelf de gaten in, en krijg je een middelmatig antwoord.</p></div>'},
@@ -835,28 +838,6 @@ var C7={
    kopie('Hier is mijn samenvatting van [onderwerp]. Herschrijf ze niet. Zeg welke belangrijke begrippen ontbreken en waar ik iets fout uitleg.')+
    '<div class="kaart twijfel"><p><b>Jij beslist</b> wat je aanpast. Zo blijft de samenvatting van jou, en leer je het meest.</p></div>',
   vragen:[{k:'r1',q:'Welke tips gaf Copilot?'},{k:'r2',q:'Wat paste je aan, en wat niet? Waarom?'}]},
- g_wat:{type:'info',id:'g_wat',titel:'Gemini Notebook: drie delen, één notebook',html:
-  '<div class="kaart twijfel"><p><b>Eerst navragen:</b> Gemini Notebook is een studietool van Google, buiten de schoolomgeving. Gebruik hem enkel als je leerkracht dat toelaat.</p></div>'+
-  '<div class="grid"><div class="kaart"><h3>Bronnen</h3><p>Links voeg je bronnen toe: je eigen notities, een webpagina of een tekst. Je kan ook nieuwe bronnen zoeken op het web.</p></div>'+
-  '<div class="kaart"><h3>Chat</h3><p>In het midden stel je vragen over <b>jouw</b> bronnen. Het antwoord verwijst naar waar het staat.</p></div>'+
-  '<div class="kaart groen"><h3>Studio</h3><p>Rechts maak je er studiehulp van: quiz, flashcards, mindmap, audio-overzicht …</p></div></div>'+
-  '<div class="kaart"><p>Het verschil met een gewone chat: alles blijft bij <b>één vak of één hoofdstuk</b>. Je moet niet telkens opnieuw uitleggen waarmee je bezig bent. Onderaan staat zelf: Gemini Notebook kan fouten maken, dus dubbelcheck de reacties.</p></div>'},
- g_studio:{type:'info',id:'g_studio',titel:'De Studio: zo studeer je ermee',html:
-  '<div class="tabel-kader"><table class="les-tabel"><tr><th>In de Studio</th><th>Zo gebruik je het om te studeren</th><th>Let op</th></tr>'+
-  [['Quiz','Jezelf testen na een eerste keer zelf leren.','Kijk na waarom een antwoord juist is.'],['Flashcards','Begrippen en definities inoefenen, verspreid over enkele dagen.','Vergelijk met de definitie in je cursus.'],['Mindmap','Het overzicht en de verbanden zien.','Maak eerst zelf een schema.'],['Audio-overzicht','Een gesprek over je bronnen, om te herhalen onderweg.','Het kan dingen vereenvoudigen of fout zeggen.'],['Video-overzicht','Een korte uitleg met beelden.','Controleer wat je niet herkent.'],['Infographic en diapresentatie','Een visuele samenvatting.','Tekst en cijfers op beelden bevatten soms fouten.'],['Rapporten en gegevenstabel','Een studiegids of een overzicht van begrippen.','Lees het kritisch, het is geen cursus.']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+'</table></div>'},
- g_mag:{type:'info',id:'g_mag',titel:'Wat mag er in je Gemini Notebook?',html:
-  '<div class="grid"><div class="kaart groen"><h3>✓ Wel</h3><p>Je eigen notities en samenvattingen, zonder namen. Openbare bronnen, zoals een betrouwbare website.</p></div>'+
-  '<div class="kaart niet"><h3>✗ Niet</h3><p>De cursus, toetsen of opdrachten van je leerkracht: dat zijn schooldocumenten, en die horen in Copilot met je schoolaccount. Namen, foto\u2019s of gegevens van jezelf of anderen.</p></div>'+
-  '<div class="kaart twijfel"><h3>? Eerst navragen</h3><p>Mag Gemini Notebook bij deze opdracht? Kijk naar het AI-label en vraag het je leerkracht.</p></div></div>'+
-  '<div class="kaart"><p>Wil je je <b>cursus</b> gebruiken in een notebook? Doe dat dan in een <b>Copilot-notebook</b> met je schoolaccount (vorige stap).</p></div>'},
- g_oef5:{type:'reflectie',id:'g_oef5',titel:'Oefening 4 · Bouw je studienotebook',geenOnthoud:true,
-  intro:'<div class="kaart twijfel"><p>Enkel als je leerkracht Gemini Notebook toelaat. Anders doe je dezelfde stappen in een <b>Copilot-notebook</b>.</p></div>'+
-   stappenLijst([['Maak een notebook','met als titel het vak en het hoofdstuk.'],['Voeg bronnen toe:','je eigen samenvatting en twee betrouwbare websites.'],['Stel drie vragen','in de chat: "Leg uit …", "Vergelijk …", "Waar staat dit?"'],['Maak een quiz of flashcards','in de Studio en test jezelf.'],['Controleer','met je cursus: wat klopte niet?']])+
-   kopie('Overhoor me over de bronnen in dit notebook. Stel één vraag per keer, wacht op mijn antwoord en geef een hint als ik het niet weet.'),
-  vragen:[{k:'r1',q:'Welke bronnen zette je in je notebook?'},{k:'r2',q:'Wat was het nuttigst om te studeren, en welke fout vond je?'}]},
- g_oef6:{type:'reflectie',id:'g_oef6',titel:'Oefening 5 · Eerst jouw mindmap, dan die van AI',geenOnthoud:true,
-  intro:stappenLijst([['Teken zelf','in 5 minuten een mindmap van je hoofdstuk, op papier.'],['Laat er een maken:','Studio › Mindmap in Gemini Notebook, of vraag Copilot om een schema.'],['Vergelijk:','wat had jij dat AI niet had? En omgekeerd?'],['Beslis:','vul je eigen mindmap aan. Die neem je mee.']]),
-  vragen:[{k:'r1',q:'Wat had jij, en AI niet?'},{k:'r2',q:'Wat nam je over van AI, en waarom?'}]},
  c7_controle:{type:'info',id:'c7_controle',titel:'Jij blijft verantwoordelijk',html:
   '<div class="grid"><div class="kaart"><h3>Klopt het?</h3><p>Feiten, namen, cijfers en bronnen.</p></div><div class="kaart"><h3>Mag het?</h3><p>Kijk naar het AI-label. Geen gegevens van jezelf of anderen.</p></div><div class="kaart"><h3>Past het?</h3><p>Bij je vak, je opdracht en je niveau.</p></div><div class="kaart"><h3>Ontbreekt er iets?</h3><p>Overtuigend is niet altijd volledig.</p></div></div>'+
   '<div class="kaart groen"><p>Gebruikte je AI voor een taak? Vermeld het in je transparantieverklaring. Hoe: <a class="link" href="ai-vermelden.html" target="_blank" rel="noopener">AI vermelden, stap voor stap ↗</a></p></div>'}
@@ -908,7 +889,7 @@ var MV=[
  {type:'reflectie',id:'mv_reflectie',titel:'Wat neem ik mee?',vragen:[{k:'r1',q:'Waar vind je bij een nieuwe opdracht de afspraken over AI, en wat doe je als ze ontbreken?'},{k:'r2',q:'Wat ga je vanaf nu anders doen als je AI gebruikt voor een taak?'}]}
 ];
 
-CE_PLAN.M7={m7s0:['c7_platform','c7_waar'],m7s1:['ce7_offload','v_m7_dommer','ce7_tips','c7_vier','c7_oef1','c7_gesprek','c7_opnieuw'],m7_toets:['c7_cursus','c7_samenv'],m7_notebook:['g_wat','g_studio','g_mag','g_oef5','g_oef6'],m7s5:['c7_controle']};
+CE_PLAN.M7={m7s0:['c7_platform','c7_waar'],m7s1:['ce7_offload','v_m7_dommer','ce7_tips','c7_vier','c7_oef1','c7_gesprek','c7_opnieuw'],m7_toets:['c7_cursus','c7_samenv'],m7s5:['c7_controle']};
 
 /* ============ VRT EDUBOX: extra video's en opdrachten ============ */
 function vrtKaart(titel,wat,url,knop,soort){return '<div class="kaart vrt"><span class="badge">'+(soort||'Video')+' · VRT EDUbox</span><h3>'+titel+'</h3><p>'+wat+'</p><div class="knoprij"><a class="hoofd" style="text-decoration:none;display:inline-block" href="'+url+'" target="_blank" rel="noopener">'+(knop||'Bekijk de video')+' ↗</a></div></div>';}
@@ -1038,10 +1019,68 @@ CE_STAP.c7_platform={type:'info',id:'c7_platform',eind:true,titel:'Copilot Chat:
 CE_STAP.ce4_risicos.html+=vid('JL1UrrQPOfk','Acid gebruikte ChatGPT als therapeut','','','Een bekende YouTuber vertelde dat hij ChatGPT als therapeut gebruikte. Een chatbot is geen psycholoog: hij is niet opgeleid, herkent geen crisis en bevestigt soms net wat je al denkt.','Welke van de drie risico’s hierboven herken je in dit verhaal?');
 [['M1','m1s2','v_m1_watis'],['M3','m3s1','v_m3_chatgpt'],['M4','m4s5','v_m4_data'],['M5','m5s3','v_m5_gebuisd']].forEach(function(x){var p=CE_PLAN[x[0]]=CE_PLAN[x[0]]||{};p[x[1]]=(p[x[1]]||[]).concat([x[2]]);});
 
+/* ============ EXTRA OEFENINGEN (rode draden 4, 5, 6) ============ */
+CE_STAP.x_doorvragen={type:'reflectie',id:'x_doorvragen',titel:'Oefening · Laat Copilot jou vragen stellen',geenOnthoud:true,
+  intro:'<div class="kaart"><p>Een goed antwoord krijg je niet met één prompt. Laat Copilot eerst <b>jou</b> bevragen, en stuur daarna minstens twee keer bij.</p></div>'+
+  stappenLijst([['Kies een onderwerp','uit een vak van deze week.'],['Laat je bevragen:','gebruik de prompt hieronder en antwoord eerlijk.'],['Stuur bij,','minstens twee keer: "korter", "met een voorbeeld", "test mij nu".'],['Vergelijk','het eerste en het laatste antwoord.']])+
+  kopie('Ik wil [onderwerp] beter begrijpen. Stel mij eerst drie vragen over wat ik al weet, één per keer. Pas daarna je uitleg aan mijn antwoorden aan.'),
+  vragen:[{k:'r1',q:'Welke vragen stelde Copilot jou?'},{k:'r2',q:'Wat veranderde er aan het antwoord na je bijsturingen?'}]};
+CE_STAP.x_broncheck={type:'reflectie',id:'x_broncheck',titel:'Oefening · Check een AI-antwoord met echte bronnen',geenOnthoud:true,
+  intro:'<div class="kaart"><p>AI kan bronnen verzinnen of verkeerd samenvatten. Controleer daarom <b>altijd met twee betrouwbare bronnen</b> die los van elkaar staan.</p></div>'+
+  stappenLijst([['Vraag Copilot','om een antwoord met bronnen (prompt hieronder).'],['Kies één bewering','met een cijfer, naam of datum.'],['Open de bron zelf:','bestaat ze, wie schreef ze, wanneer, en staat de bewering er echt in?'],['Zoek een tweede bron','die niet van de eerste afkomstig is: vakliteratuur, een overheidssite, een kwaliteitskrant of een wetenschappelijk artikel.'],['Beslis:','klopt het, klopt het deels, of klopt het niet?']])+
+  kopie('Wat zijn de drie belangrijkste gevolgen van [actueel onderwerp]? Geef bij elke bewering een bron met een link.')+
+  '<div class="kaart twijfel"><p><b>Tip:</b> lees "zijwaarts". Open een nieuw tabblad en zoek wie achter een bron zit, vóór je de inhoud gelooft.</p></div>',
+  vragen:[{k:'r1',q:'Welke bewering controleerde je?'},{k:'r2',q:'Bron 1: welke bron, en wat staat er echt?'},{k:'r3',q:'Bron 2: welke bron, en bevestigt ze de bewering?'},{k:'r4',q:'Jouw besluit: klopt het, deels, of niet? Waarom?'}]};
+CE_STAP.x_metzonder={type:'reflectie',id:'x_metzonder',titel:'Oefening · Studeer mét en zonder AI',geenOnthoud:true,
+  intro:'<div class="kaart"><p>Oefenen met AI voelt makkelijk, maar onthoud je het ook? Test het zelf met leerstof voor een echte toets.</p></div>'+
+  stappenLijst([['Kies 10 begrippen','uit je leerstof.'],['Leer er 5 met Copilot:','laat je overhoren of maak flashcards.'],['Leer de andere 5 zonder AI:','zelf samenvatten, op papier, hardop uitleggen.'],['Twee dagen later:','test jezelf op alle 10, zonder hulp.'],['Vergelijk:','welke onthield je het best?']])+
+  kopie('Overhoor mij over deze begrippen: [begrippen]. Stel één vraag per keer, wacht op mijn antwoord en geef pas daarna feedback.'),
+  vragen:[{k:'r1',q:'Hoe leerde je met AI, en hoe zonder?'},{k:'r2',q:'Hoeveel begrippen kende je nog, met en zonder AI?'},{k:'r3',q:'Wanneer kies jij voortaan bewust zonder AI?'}]};
+[['M1','m1s7','x_broncheck'],['M3','m3s5','x_doorvragen']].forEach(function(x){var p=CE_PLAN[x[0]]=CE_PLAN[x[0]]||{};p[x[1]]=(p[x[1]]||[]).concat([x[2]]);});
+
+/* ============ MODULE 9: EINDOPDRACHT ONDERZOEKEN MET AI (rode draden 3, 5, 7, 8) ============ */
+var M9=[
+ {type:'info',id:'e_opdracht',titel:'De eindopdracht',html:
+  '<div class="kaart"><p>In groepjes van 3 à 4 voeren jullie een <b>kort onderzoek</b> uit naar een vraag uit een vak of uit je GIP. Jullie mogen AI gebruiken, maar <b>jullie</b> blijven de onderzoekers. Je levert drie dingen af:</p></div>'+
+  '<div class="grid"><div class="kaart groen"><h3>1. Het product</h3><p>Een poster, een korte presentatie of een tekst van twee pagina’s.</p></div><div class="kaart"><h3>2. Het AI-logboek</h3><p>Wie gebruikte welke tool, met welke prompt, wat deden jullie ermee en hoe controleerden jullie het.</p></div><div class="kaart"><h3>3. Het procesgesprek</h3><p>Vijf minuten met je leerkracht: jullie leggen uit hoe het werk tot stand kwam.</p></div></div>'+
+  '<h3 class="sec">Voorbeeld: AI-labels per fase</h3><div class="tabel-kader"><table class="les-tabel"><tr><th>Fase</th><th>Label (voorbeeld)</th><th>Wat mag AI?</th></tr>'+
+  [['Onderzoeksvraag kiezen','Als inspiratie','Ideeën en invalshoeken voorstellen. Jullie kiezen zelf.'],['Informatie zoeken','Als ondersteuning','Bronnen voorstellen. Elke bron controleren jullie zelf.'],['Eerste versie maken','Verboden','Niets: de inhoud schrijven jullie zelf.'],['Eindredactie en vormgeving','Als ondersteuning','Feedback op structuur, taal en lay-out.'],['Procesgesprek','Verboden','Niets: jullie leggen het zelf uit.']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+'</table></div>'+
+  '<div class="kaart twijfel"><p><b>Je leerkracht beslist</b> welke labels gelden. Staat er niets bij een fase? Vraag het vóór je begint. Werk altijd met <b>Copilot Chat en je schoolaccount</b>.</p></div>'},
+ {type:'info',id:'e_groep',titel:'Samenwerken in groep',html:
+  '<div class="grid"><div class="kaart"><h3>Coördinator</h3><p>Bewaakt de planning en verdeelt de taken.</p></div><div class="kaart"><h3>Bronnenchecker</h3><p>Controleert elke bron en elk cijfer dat AI geeft.</p></div><div class="kaart"><h3>Logboekhouder</h3><p>Houdt het AI-logboek bij, samen met iedereen.</p></div><div class="kaart"><h3>Eindredacteur</h3><p>Bewaakt dat het product één geheel wordt, in jullie eigen woorden.</p></div></div>'+
+  stappenLijst([['Maak een gedeeld document','in OneDrive of Teams, met het logboek erbij.'],['Spreek af wat AI mag','in jullie groep, binnen de labels van je leerkracht.'],['Laat Copilot een eerste planning maken','en pas ze samen aan.']])+
+  kopie('We zijn met vier en onderzoeken: [onderzoeksvraag]. We hebben twee weken. Stel ons eerst drie vragen over ons onderzoek. Maak daarna een planning met taken voor de coördinator, de bronnenchecker, de logboekhouder en de eindredacteur.')},
+ {type:'reflectie',id:'e_vraag',titel:'Jullie onderzoeksvraag en afspraken',geenOnthoud:true,
+  vragen:[{k:'r1',q:'Wat is jullie onderzoeksvraag?'},{k:'r2',q:'Wie neemt welke rol op?'},{k:'r3',q:'Wat mag AI in jullie groep wel, en wat niet?'}]},
+ {type:'info',id:'e_logboek',titel:'Het AI-logboek',html:
+  '<div class="kaart"><p>Telkens iemand AI gebruikt, komt er een regel in het logboek. Zo kan je achteraf tonen wat AI deed en wat jullie zelf deden. In het hoger onderwijs wordt dit vaak gevraagd.</p></div>'+
+  '<div class="tabel-kader"><table class="les-tabel"><tr><th>Datum</th><th>Wie</th><th>Tool en fase</th><th>Prompt (kort)</th><th>Wat deden we met de output?</th><th>Hoe gecontroleerd?</th></tr>'+
+  '<tr><td>12/03</td><td>Lotte</td><td>Copilot Chat · informatie zoeken</td><td>Drie oorzaken van [onderwerp], met bronnen</td><td>Twee oorzaken gebruikt, één geschrapt</td><td>Beide bronnen geopend; één bron bestond niet</td></tr></table></div>'+
+  '<div class="knoprij"><a class="hoofd" style="text-decoration:none;display:inline-block" href="AI-logboek.docx" download>Download het AI-logboek (Word)</a></div>'},
+ {type:'reflectie',id:'e_log',titel:'Oefen: jouw eerste logregels',geenOnthoud:true,
+  intro:'Noteer drie keer dat jij AI gebruikte voor de opdracht. Schrijf telkens: tool en fase, je prompt, wat je met de output deed en hoe je het controleerde.',
+  vragen:[{k:'r1',q:'Logregel 1'},{k:'r2',q:'Logregel 2'},{k:'r3',q:'Logregel 3'}]},
+ {type:'reflectie',id:'e_bron',titel:'Bronnencheck voor jullie onderzoek',geenOnthoud:true,
+  intro:'<div class="kaart"><p>Kies de <b>twee belangrijkste beweringen</b> in jullie werk die (deels) van AI kwamen. Controleer ze elk met twee betrouwbare bronnen, zoals in de oefening uit module 1.</p></div>',
+  vragen:[{k:'r1',q:'Bewering 1: welke twee bronnen, en klopt ze?'},{k:'r2',q:'Bewering 2: welke twee bronnen, en klopt ze?'}]},
+ {type:'info',id:'e_gesprek',titel:'Het procesgesprek',html:
+  '<div class="kaart"><p>In vijf minuten tonen jullie dat het werk van jullie is. Er is geen detectietool: jullie uitleg is het bewijs. Deze vragen kan je verwachten:</p></div>'+
+  stappenLijst([['Hoe kwamen jullie','tot de onderzoeksvraag?'],['Waar hielp AI het meest,','en waar niet?'],['Welke fout van AI','vonden jullie, en hoe?'],['Wat deed jij zelf?','Toon het in het logboek.'],['Wat zou je anders doen','bij een volgende opdracht?']])+
+  '<div class="kaart groen"><p><b>Tip:</b> breng het logboek en je kladversies mee. Eerlijk zeggen wat AI deed, is net wat gevraagd wordt.</p></div>'},
+ {type:'reflectie',id:'e_voorb',titel:'Bereid je procesgesprek voor',geenOnthoud:true,
+  vragen:[{k:'r1',q:'Waar hielp AI jullie het meest, en waar niet?'},{k:'r2',q:'Welke fout van AI vonden jullie?'},{k:'r3',q:'Wat deed jij zelf aan het eindproduct?'}]},
+ {type:'mk',id:'e_check',titel:'Wat doe je?',intro:'Kies telkens de beste reactie.',
+  V:[{q:'Copilot geeft een cijfer zonder bron.',o:['Overnemen, het klinkt juist','De originele bron zoeken en het cijfer controleren','Weglaten zonder iets te zeggen'],a:1,f:'Zoek de originele bron. Vind je ze niet, gebruik het cijfer dan niet.'},
+     {q:'Een groepslid plakt een AI-tekst in de eerste versie, terwijl het label daar "verboden" is.',o:['Laten staan, niemand merkt het','Samen bespreken, de tekst zelf herschrijven en het in het logboek noteren','Het groepslid alleen laten oplossen'],a:1,f:'Bespreek het als groep en herschrijf het zelf. Gebruik buiten de afspraken geldt als onregelmatigheid.'},
+     {q:'Wat hoort zeker in een logregel?',o:['Enkel de naam van de tool','Tool, prompt, wat je met de output deed en hoe je controleerde','De volledige AI-tekst'],a:1,f:'Tool, prompt, wat je ermee deed en hoe je controleerde.'},
+     {q:'In het procesgesprek kan je een deel van jullie werk niet uitleggen.',o:['Zeggen dat AI het deed en het daarbij laten','Eerlijk zeggen wat je wel en niet begrijpt, en het daarna uitzoeken','Het gesprek uitstellen'],a:1,f:'Eerlijkheid telt. Wat je indient, moet je kunnen uitleggen.'}]},
+ {type:'reflectie',id:'e_terug',titel:'Terugblik',vragen:[{k:'r1',q:'Wat leerde je over samenwerken met AI in een groep?'},{k:'r2',q:'Wat neem je mee naar het hoger onderwijs?'}]}
+];
+
 
 var TITELS={};
 function titelDia(m){return {type:'titel',id:'titel_'+m.id,titel:''};}
-function zetGraad(g){if(window.__zetGraad)window.__zetGraad(3);bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];}
+function zetGraad(g){if(window.__zetGraad)window.__zetGraad(3);bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];KLAS.M9=STAPPEN.M9.slice(0,-1).concat([{type:'rapport',id:'k9_rapport',titel:'Einde van de module'}]);}
 
 /* ============ OPSLAG ============ */
 function lees(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
@@ -1058,7 +1097,7 @@ function lBewaar(d){schrijf(sleutel(),d);}
 function antwoord(id,v){var d=lData();if(v===undefined)return d.a[id];d.a[id]=v;lBewaar(d);}
 function bewaarPos(){var d=lData(),m=S.mods[S.mi];if(m)d.pos[m.id]=S.si;lBewaar(d);}
 function stappenVan(id){return (S.rol==='lk'?KLAS[id]:STAPPEN[id])||[];}
-var KORT={M1:'Wat AI is, waar je het tegenkomt en waar het fout loopt.',M2:'Van vaste regels tot deep learning: hoe AI leert.',M3:'Tekst en beeld maken met AI, en sterk prompten.',M4:'Bias, deepfakes, privacy en energie.',M5:'De AI-labels en de afspraken op school.',M8:'Transparant werken: AI vermelden, stap voor stap, en de link met het hoger onderwijs.',M6:'Jobs, regels, trends en jouw visie op AI.',M7:'Oefenen op het Copilot-leerplatform: studeren en leren met Copilot Chat.'};
+var KORT={M9:'Een onderzoek in groep, met AI-logboek, bronnencheck en procesgesprek.',M1:'Wat AI is, waar je het tegenkomt en waar het fout loopt.',M2:'Van vaste regels tot deep learning: hoe AI leert.',M3:'Tekst en beeld maken met AI, en sterk prompten.',M4:'Bias, deepfakes, privacy en energie.',M5:'De AI-labels en de afspraken op school.',M8:'Transparant werken: AI vermelden, stap voor stap, en de link met het hoger onderwijs.',M6:'Jobs, regels, trends en jouw visie op AI.',M7:'Oefenen op het Copilot-leerplatform: studeren en leren met Copilot Chat.'};
 
 /* ============ START ============ */
 var ICO_LK='<svg class="icoon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#06038D"/><rect x="12" y="14" width="28" height="18" rx="4" fill="#fff"/><rect x="16" y="18" width="12" height="3" rx="1.5" fill="#95D600"/><rect x="16" y="24" width="18" height="3" rx="1.5" fill="#06038D"/><rect x="22" y="34" width="8" height="6" fill="#fff"/></svg>';
@@ -1264,12 +1303,12 @@ var BEELD='<svg viewBox="0 0 200 170" aria-hidden="true"><rect x="20" y="40" wid
 var DOELEN3=[
  ['AI begrijpen en herkennen','Ik vergelijk verschillende AI-systemen en hun beperkingen. Ik begrijp dat model, trainingsdata en context de output beïnvloeden. Ik weet dat AI-detectie nooit sluitend bewijs is.',['M1','M2','M3']],
  ['Veilig en verantwoord omgaan met AI','Ik beoordeel zelf of ik gegevens of documenten in een tool mag zetten. Ik bescherm mijn eigen werk en houd rekening met auteursrecht.',['M4','M5']],
- ['Weten wanneer AI wel en niet mag','Ik vraag zelf naar de afspraken bij elke opdracht en verantwoord mijn gebruik. Ik weet dat gebruik buiten de afspraken als onregelmatigheid geldt.',['M5','M8']],
+ ['Weten wanneer AI wel en niet mag','Ik vraag zelf naar de afspraken bij elke opdracht en verantwoord mijn gebruik. Ik weet dat gebruik buiten de afspraken als onregelmatigheid geldt.',['M5','M8','M9']],
  ['Effectief communiceren met AI','Ik werk iteratief: ik test, vergelijk en verfijn mijn aanpak. Ik laat AI mij vragen stellen in plaats van enkel antwoorden te geven.',['M3','M7']],
- ['AI-output kritisch beoordelen','Ik toets bronnen, claims en redeneringen systematisch aan betrouwbare literatuur. Ik zoek de originele bron op voor ik iets overneem.',['M1','M3','M7']],
- ['Leren mét AI zonder het leren uit handen te geven','Ik gebruik AI als studiepartner: om samen te vatten, mezelf te overhoren of feedback te krijgen. Ik kies bewust wanneer ik zonder AI werk om een vaardigheid zelf te beheersen.',['M7']],
- ['Creëren, onderzoeken en problemen oplossen met AI','Ik zet AI in bij onderzoek, projecten en groepswerk, en ik verdedig mijn keuzes.',['M3','M7','M8']],
- ['Transparantie, auteurschap en bronnen','Ik documenteer mijn AI-gebruik: welke tool, welke prompts, wat ik aanpaste en wat ik controleerde. Ik verwijs naar AI zoals naar een bron.',['M8']],
+ ['AI-output kritisch beoordelen','Ik toets bronnen, claims en redeneringen systematisch aan betrouwbare literatuur. Ik zoek de originele bron op voor ik iets overneem.',['M1','M3','M9']],
+ ['Leren mét AI zonder het leren uit handen te geven','Ik gebruik AI als studiepartner: om samen te vatten, mezelf te overhoren of feedback te krijgen. Ik kies bewust wanneer ik zonder AI werk om een vaardigheid zelf te beheersen.',['M7','M8']],
+ ['Creëren, onderzoeken en problemen oplossen met AI','Ik zet AI in bij onderzoek, projecten en groepswerk, en ik verdedig mijn keuzes.',['M3','M9']],
+ ['Transparantie, auteurschap en bronnen','Ik documenteer mijn AI-gebruik: welke tool, welke prompts, wat ik aanpaste en wat ik controleerde. Ik verwijs naar AI zoals naar een bron.',['M8','M9']],
  ['Mens, maatschappij en toekomst','Ik reflecteer genuanceerd over ethiek, duurzaamheid (energieverbruik) en de gevolgen van AI voor mijn studie en toekomstig beroep.',['M4','M6']]];
 var HOGER=[['Studeren met de laptop','Zelf een cursus samenvatten, je laten overhoren met AI en de antwoorden toetsen aan de cursus. Weten wanneer pen en papier beter werken.'],
  ['Samenwerken in groep','Taken verdelen in een gedeeld document, AI gebruiken voor een eerste brainstorm of planning, en samen afspreken wat AI mag doen.'],
@@ -1310,6 +1349,7 @@ var DOCS=[
  ['Transparantieverklaring 3e graad','Volledige AI-verantwoording, met AI-labels per fase. Op één blad.','AI-verantwoording-3e-graad.docx','Download (Word)'],
  ['Blad 2e graad','Korte AI-vermelding met blad.','AI-verantwoording-2e-graad.docx','Download (Word)'],
  ['Blad 1e graad · 2de jaar','Oefenblad AI-verantwoording.','AI-verantwoording-1e-graad-2de-jaar.docx','Download (Word)'],
+ ['AI-logboek','Sjabloon voor de eindopdracht: tool, prompt, wat je ermee deed en hoe je controleerde.','AI-logboek.docx','Download (Word)'],
  ['Klasposter AI-labels','De vier labels: wat mag bij welke opdracht?','AI-labels-poster%20(1).png','Bekijk de poster'],
  ['Invulcursus (papieren versie)','De cursus om af te drukken.','invulcursus-ai-leerlingen.pdf','Open (PDF)']];
 function toonPagina(k,terug){
@@ -1324,7 +1364,7 @@ function toonPagina(k,terug){
   document.getElementById('pterug').onclick=terug||function(){S.rol?overzicht():start();};top();
 }
 var Live={aan:false,rol:null,volg:false};function liveIndienen(){}
-bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];
+bouwStappen();bouwKlas();KLAS.M7=[CE_STAP.c7_platform];KLAS.M9=STAPPEN.M9.slice(0,-1).concat([{type:'rapport',id:'k9_rapport',titel:'Einde van de module'}]);
 var huidigeStap=null;
 
 /* ============ STAPTYPES ============ */

@@ -1485,60 +1485,34 @@ function m2s7(c){
 
 <div class="nw">
   <button class="sr-btn b" onclick="p2()">← Vorige</button>
-  <button class="sr-btn g" onclick="n2()">Volgende: Gemini Notebook →</button>
+  <button class="sr-btn g" onclick="n2()">Volgende: studeren met je eigen bronnen →</button>
   <span class="nh">Stap 8/12</span>
 </div>`;
 }
 
 function m2s8(c){
   c.innerHTML = `
-<div class="s-badge">Stap 9 van 12 · Gemini Notebook ontdekken</div>
-<h2 class="ch2">Google <em>Gemini Notebook</em>: jouw AI-studiehulp</h2>
-<p class="cp">Gemini Notebook (vroeger NotebookLM) is een AI-tool van Google die speciaal gemaakt is om te studeren. Een gewone chatbot antwoordt "uit het hele internet" en kan dingen verzinnen. Gemini Notebook werkt <strong>enkel met de bronnen die jij toevoegt</strong>, en toont bij elk antwoord met een nummertje waar het staat. Zo kan je alles meteen nakijken in je eigen cursus. Daardoor maakt het veel minder fouten, al blijft nakijken nodig: ook Gemini Notebook kan iets verkeerd samenvatten.</p>
+<div class="s-badge">Stap 9 van 12 · Studeren met je eigen bronnen</div>
+<h2 class="ch2">Studeren met je eigen bronnen: <em>Copilot Notebook</em></h2>
+<p class="cp">Een gewone chatbot antwoordt met alles wat hij ooit leerde, en kan dingen verzinnen. Een <strong>notebook</strong> werkt anders: je voegt zelf je bronnen toe, zoals je cursus of je notities, en de AI antwoordt vooral op basis van <strong>die bronnen</strong>. Zo kan je makkelijker nakijken waar een antwoord vandaan komt.</p>
 
-<div class="ib warn"><div class="ib-t">Eerst Copilot, en Gemini Notebook als je leerkracht het voorstelt</div><div class="ib-b">Op school gebruik je in de eerste plaats <strong>Copilot met je schoolaccount</strong>: daar mag je je cursus en schooldocumenten in gebruiken. Gemini Notebook staat ook op de lijst van toegelaten tools, maar je hebt er een Google-account voor nodig (vanaf 13 jaar). Gebruik het enkel als je leerkracht het voorstelt, voeg enkel toe wat je leerkracht vrijgeeft of je eigen notities, en zet er nooit namen of andere persoonsgegevens in.</div></div>
-
-<h3 class="ch3">Het dashboard van Gemini Notebook</h3>
-<p class="cp">Zo ziet een notebook eruit. Klik op de afbeelding om ze groter te bekijken.</p>
-<img src="img/notebooklm-dashboard.jpg" alt="Het dashboard van Gemini Notebook met links de bronnen, in het midden de chat en rechts de Studio" style="width:100%;max-width:680px;display:block;margin:16px auto;border-radius:20px;border:2px solid #D9D9D9;cursor:zoom-in;">
-<div class="av-lagen">
-  <div><b>1. Bronnen (links)</b><p>Hier voeg je toe waarmee Gemini Notebook mag werken: een pdf, je notities, een website of een YouTube-video. Met de vinkjes kies je welke bronnen meetellen. Je kan ook op het web laten zoeken naar nieuwe bronnen, maar controleer die dan zelf.</p></div>
-  <div><b>2. Chat (midden)</b><p>Stel hier je vragen. De kleine nummertjes in het antwoord zijn verwijzingen: klik erop en je ziet precies welk stuk uit je bron gebruikt werd. Een goed antwoord bewaar je met <em>Opslaan in notitie</em>.</p></div>
-  <div><b>3. Studio (rechts)</b><p>Hier maak je studiemateriaal uit je bronnen. Alles wat je maakte, verschijnt eronder in een lijst, zodat je het later opnieuw kan openen.</p></div>
+<div class="vgl">
+  <div class="vgl-k"><p class="vgl-t">Gewone chatbot</p><p>Antwoordt uit alles wat hij leerde.</p><p>Kent jouw cursus niet.</p><p>Moeilijk na te kijken waar iets vandaan komt.</p></div>
+  <div class="vgl-k ml"><p class="vgl-t">Notebook met je bronnen</p><p>Antwoordt vanuit wat jij toevoegt.</p><p>Blijft bij jouw leerstof.</p><p>Je kijkt het antwoord na in je eigen bron.</p></div>
 </div>
 
-<h3 class="ch3">Wat kan je maken in de Studio?</h3>
+<div class="ib warn"><div class="ib-t">Nog in test</div><div class="ib-b">Microsoft Copilot heeft ook notebooks. Op Sint-Rembert <strong>testen we nog</strong> of en hoe leerlingen Copilot Notebook met hun schoolaccount kunnen gebruiken. Daarover hoor je later meer. Tot dan werk je in <strong>Copilot Chat met je schoolaccount</strong>: daar mag je je cursus in gebruiken, zonder namen of punten.</div></div>
+
+<h3 class="ch3">Zo studeer je met je eigen bronnen</h3>
 <div class="av-tabel"><table>
-<tr><th>Knop</th><th>Wat krijg je?</th><th>Zo leer je ermee</th></tr>
-<tr><td>Audio-overzicht</td><td>Een gesprek in podcastvorm over je bronnen</td><td>Luister op de bus, en noteer daarna zelf de 3 belangrijkste punten</td></tr>
-<tr><td>Video-overzicht</td><td>Een korte uitlegvideo met beelden</td><td>Bekijk hem na je eerste leesronde, als herhaling</td></tr>
-<tr><td>Diapresentatie</td><td>Dia's met de kern van je bronnen</td><td>Gebruik ze om jezelf of elkaar te overhoren, niet als je eigen presentatie</td></tr>
-<tr><td>Mindmap</td><td>Een schema van alle onderwerpen en hoe ze samenhangen</td><td>Dek een tak af en probeer zelf te vertellen wat eronder hoort</td></tr>
-<tr><td>Rapporten</td><td>Een samenvatting of studiegids als tekst</td><td>Vergelijk met je eigen samenvatting: wat had jij gemist?</td></tr>
-<tr><td>Flashcards</td><td>Kaartjes met een vraag en een antwoord</td><td>Zeg eerst hardop je antwoord, draai dan pas om</td></tr>
-<tr><td>Quiz</td><td>Meerkeuzevragen met uitleg</td><td>Maak de quiz zonder je cursus, kijk daarna waar je fout zat</td></tr>
-<tr><td>Infographic</td><td>Een poster met de kern in beeld</td><td>Handig om te herhalen; teken hem daarna zelf na uit je hoofd</td></tr>
-<tr><td>Gegevenstabel</td><td>Een tabel met begrippen, data of cijfers</td><td>Vul de tabel eerst zelf in en vergelijk dan</td></tr>
+<tr><th>Vraag aan Copilot</th><th>Zo leer je ermee</th></tr>
+<tr><td>"Maak 5 oefenvragen over dit hoofdstuk."</td><td>Beantwoord ze eerst zonder je cursus, en kijk daarna waar je fout zat.</td></tr>
+<tr><td>"Maak flashcards met de belangrijkste begrippen."</td><td>Zeg eerst hardop je antwoord, en draai dan pas om.</td></tr>
+<tr><td>"Maak een schema van de onderwerpen en hoe ze samenhangen."</td><td>Dek een deel af en vertel zelf wat eronder hoort.</td></tr>
+<tr><td>"Op welke pagina staat dit?"</td><td>Zoek het op in je cursus: klopt het echt?</td></tr>
 </table></div>
 
-<h3 class="ch3">Stap voor stap</h3>
-<div style="background: white; border-left: 4px solid var(--blue); border-radius: 8px; padding: 16px; margin: 16px 0;">
-<p style="font-size: 13px; color: #06038D; line-height: 2; margin: 0;">
-<strong>Stap 1:</strong> Ga naar <strong>notebooklm.google.com</strong> (dat adres blijft werken) en log in met een Google-account.<br>
-<strong>Stap 2:</strong> Klik op "Notebook maken" en geef het een duidelijke naam (bv. "Economie – Thema 1").<br>
-<strong>Stap 3:</strong> Voeg je bronnen toe: je eigen notities, of materiaal dat je leerkracht vrijgeeft voor Gemini Notebook.<br>
-<strong>Stap 4:</strong> Stel vragen in de chat en klik op de nummertjes om na te kijken waar het antwoord staat.<br>
-<strong>Stap 5:</strong> Maak in de Studio flashcards of een quiz, en oefen tot je alles zelf kan uitleggen.
-</p>
-</div>
-
-<div class="ib warn"><div class="ib-t">Leren, niet overschrijven</div><div class="ib-b">Een rapport of samenvatting van Gemini Notebook is geen taak die je mag indienen. Gebruik het om te <strong>oefenen</strong>: laat je overhoren, test jezelf, en leg het daarna in je eigen woorden uit. Gebruikte je Gemini Notebook bij een opdracht? Vermeld het in je AI-vermelding (zie Documenten).</div></div>
-
-<h3 class="ch3">Bekijk het in actie</h3>
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/9j0q4mof4tw" allowfullscreen loading="lazy" title="NotebookLM uitgelegd (Nederlands)"></iframe></div>
-<p class="cp" style="font-size:14px;margin-top:6px;"><strong>Video:</strong> NotebookLM uitgelegd (Nederlands). De video gebruikt nog de oude naam NotebookLM. Wat Gemini Notebook is, hoe het werkt en wat je ermee kunt.</p>
-<div class="yt-wrap"><iframe src="https://www.youtube.com/embed/lejgVBR6dYs" allowfullscreen loading="lazy" title="Podcast laten genereren met NotebookLM: perfect voor studeren"></iframe></div>
-<p class="cp" style="font-size:14px;margin-top:6px;"><strong>Video:</strong> Podcast laten genereren met NotebookLM (nu Gemini Notebook): perfect voor studeren. Hoe je van een tekst of video een audio-overzicht maakt.</p>
+<div class="ib warn"><div class="ib-t">Leren, niet overschrijven</div><div class="ib-b">Een samenvatting van AI is geen taak die je mag indienen. Gebruik ze om te <strong>oefenen</strong>: laat je overhoren, test jezelf, en leg het daarna in je eigen woorden uit. Gebruikte je AI bij een opdracht? Vermeld het in je AI-vermelding (zie Documenten).</div></div>
 
 <div class="nw">
   <button class="sr-btn b" onclick="p2()">← Vorige</button>
@@ -1605,7 +1579,7 @@ function m2s9(c){
   c.innerHTML = `
 <div class="s-badge">Stap 10 van 12 · Doe-opdracht: aan de slag!</div>
 <h2 class="ch2">Probeer het <em>zelf</em>: jouw eerste prompt</h2>
-<p class="cp">Tijd om zelf te experimenteren! Open in een nieuw tabblad <strong>Copilot</strong> (met je schoolaccount), <strong>Gemini Notebook</strong>, of een andere toegestane AI-tool.</p>
+<p class="cp">Tijd om zelf te experimenteren! Open in een nieuw tabblad <strong>Copilot Chat</strong> met je schoolaccount.</p>
 
 <div class="ib warn">
   <div class="ib-t">Vergeet dit niet!</div>
@@ -1616,7 +1590,7 @@ function m2s9(c){
 <p class="cp">Kies één van deze twee taken en probeer ze uit:</p>
 <ul style="font-size: 13px; color: #06038D; line-height: 1.8; padding-left: 20px;">
 <li><strong>Optie A:</strong> Laat AI een vak-onderwerp uitleggen dat je lastig vindt, in maximaal 5 zinnen, met een voorbeeld erbij.</li>
-<li><strong>Optie B:</strong> Als je Gemini Notebook gebruikt: upload een korte tekst of je nota's, en stel er een vraag over.</li>
+<li><strong>Optie B:</strong> Upload een korte tekst of je eigen nota's in Copilot Chat, en stel er een vraag over. Vraag ook waar het antwoord staat.</li>
 </ul>
 
 <h3 class="ch3">Noteer hieronder wat er gebeurde</h3>
@@ -1659,9 +1633,9 @@ function m2s10(c){
     {graad:1, q: 'Wat betekent de "black box" bij machine learning?', o: ['Een fysieke, afgesloten doos waarin de computer letterlijk zit','Je krijgt een resultaat zonder dat de machine toont hoe ze daar precies toe kwam','Een streng beveiligingssysteem dat computers tegen hackers beschermt','Een foutmelding die verschijnt wanneer de machine crasht'], a: 1, f: 'Data gaat erin (input), er gebeuren berekeningen, en je krijgt een resultaat (output) — zonder inzicht in het precieze proces.' },
     {graad:2, q: 'Bij gesuperviseerd leren (zoals de zombie/mens-kaartjes met label): wat is kenmerkend?', o: ['De computer krijgt data mét labels om een categorie te leren voorspellen', 'De computer krijgt bij deze methode eigenlijk nooit enige voorbeelden te zien','Dit is in de praktijk exact hetzelfde als versterkend leren','Er is bij deze aanpak geen enkele menselijke input nodig'], a: 0, f: 'Bij gesuperviseerd leren geef je gelabelde voorbeelden, zodat de computer leert categorieën te herkennen.' },
     {graad:3, q: 'Bij Spotify- of Netflix-aanbevelingen: welk soort leren is meestal aan het werk?', o: ['Versterkend leren, waarbij het systeem stap voor stap beloond wordt in een spelomgeving', 'Ongesuperviseerd leren: de computer groepeert gebruikers/content zelf, zonder vaste labels','Procedurele AI die simpelweg een lijst van vaste IF-THEN regels volgt','Dit gebeurt in werkelijkheid volledig zonder enige vorm van AI of algoritme'], a: 1, f: 'De computer ontdekt zelf patronen en groepen in kijk-/luistergedrag, zonder dat iemand die groepen vooraf benoemde.' },
-    {graad:1, q: 'Waarom is Gemini Notebook vaak betrouwbaarder dan een gewone chatbot voor studeren?', o: ['Het genereert doorgaans gewoon sneller een antwoord op elke gestelde vraag','Het baseert antwoorden enkel op de documenten die jij zelf uploadt, met bronvermelding','Het is volledig gratis, terwijl vergelijkbare studietools altijd geld kosten','Er bestaat tussen de twee soorten tools eigenlijk geen enkel praktisch verschil'], a: 1, f: 'Omdat het antwoordt op basis van jouw eigen bronnen in plaats van het hele internet, is de kans op verzonnen informatie veel kleiner.' },
-    {graad:3, q: 'De video bij "black box" toonde een neuraal netwerk. Wat combineert dit soort netwerk, zoals je in de video zag?', o: ['Enkel losse getallen zonder enige onderlinge samenhang of structuur', 'Veel kleinere lagen/knopen die samen tot één complex eindresultaat komen', 'Uitsluitend tekst, nooit beelden of andere soorten data', 'Alleen menselijke input, zonder enige vorm van berekening'], a: 1, f: 'Een neuraal netwerk verwerkt data via lagen van kleine "knopen" die stap voor stap samen tot een resultaat komen — precies wat de video visueel toonde.' },
-    {graad:3, q: 'In de video bij deep learning (Isaak Vandermaesen) ging het over:', o: ['Uitsluitend de geschiedenis van computers vóór het jaar 1950', 'Concrete, indrukwekkende toepassingen van AI en generatieve AI', 'Enkel en alleen de juridische regels rond dataopslag in Europa', 'De biologische werking van menselijke hersenen in detail'], a: 1, f: 'Isaak Vandermaesen (Scivil) toonde concrete, verrassende toepassingen van AI — een mooie brug naar wat je in Module 3 over generatieve AI leert.' }
+    {graad:1, q: 'Waarom is een notebook met je eigen bronnen vaak betrouwbaarder dan een gewone chatbot om te studeren?', o: ['Het genereert doorgaans gewoon sneller een antwoord op elke gestelde vraag','Het baseert antwoorden enkel op de documenten die jij zelf uploadt, met bronvermelding','Het is volledig gratis, terwijl vergelijkbare studietools altijd geld kosten','Er bestaat tussen de twee soorten tools eigenlijk geen enkel praktisch verschil'], a: 1, f: 'Omdat het antwoordt op basis van jouw eigen bronnen in plaats van het hele internet, is de kans op verzonnen informatie veel kleiner.' },
+    {graad:3, q: 'De video bij deep learning toonde een neuraal netwerk. Wat combineert dit soort netwerk?', o: ['Enkel losse getallen zonder enige onderlinge samenhang of structuur', 'Veel kleinere lagen/knopen die samen tot één complex eindresultaat komen', 'Uitsluitend tekst, nooit beelden of andere soorten data', 'Alleen menselijke input, zonder enige vorm van berekening'], a: 1, f: 'Een neuraal netwerk verwerkt data via lagen van kleine "knopen" die stap voor stap samen tot een resultaat komen — precies wat de video visueel toonde.' },
+    {graad:2, q: 'Wat is het verschil tussen procedurele AI en machine learning?', o: ['Bij procedurele AI schrijft een mens de regels; bij machine learning zoekt de computer zelf regels in voorbeelden', 'Procedurele AI is nieuwer en slimmer dan machine learning', 'Machine learning werkt zonder data', 'Er is geen verschil, het zijn twee namen voor hetzelfde'], a: 0, f: 'Procedurele AI volgt regels die een mens vooraf schreef. Machine learning leert zelf uit voorbeelden (data).'}
   ].filter(q => q.graad <= (S.graad || 3));
   rQuiz(c, quiz, 2, 'mod2', n2, 60);
 }
@@ -1687,7 +1661,7 @@ function m2s11(c){
   const ta = document.getElementById('ref2');
   ta.value = localStorage.getItem('sr_l_ref2') || '';
   ta.oninput = ()=>localStorage.setItem('sr_l_ref2', ta.value);
-  renderStellingenLeerling('stl-m2', 'l_m2', ['Gemini Notebook lijkt mij nuttiger om voor te studeren dan gewoon ChatGPT gebruiken.','Ik zou zelf vaker AI willen gebruiken om moeilijke onderwerpen uitgelegd te krijgen.']);
+  renderStellingenLeerling('stl-m2', 'l_m2', ['Een notebook met mijn eigen cursus lijkt mij nuttiger om voor te studeren dan een gewone chatbot.','Ik zou zelf vaker AI willen gebruiken om moeilijke onderwerpen uitgelegd te krijgen.']);
 }
 
 function sRef2(){
@@ -2616,7 +2590,6 @@ const AV_TOOLS = [
   {n:'ChatGPT', titel:'ChatGPT', dev:'OpenAI'},
   {n:'Claude', titel:'Claude', dev:'Anthropic'},
   {n:'Gemini', titel:'Gemini', dev:'Google'},
-  {n:'Gemini Notebook', titel:'Gemini Notebook', dev:'Google'},
   {n:'BookWidgets AI', titel:'BookWidgets AI', dev:'BookWidgets'},
   {n:'Gamma', titel:'Gamma', dev:'Gamma'}
 ];
