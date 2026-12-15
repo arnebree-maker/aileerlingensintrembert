@@ -464,6 +464,26 @@ details.antw p{margin:.2rem 0 .7rem!important}
 .beslis{display:grid;gap:.4rem;margin:.6rem 0 1rem}
 .beslis div{border:2px solid #D9D9D9;border-radius:18px;padding:.6rem 1rem}
 .beslis b{display:inline-block;min-width:5.5rem;font-size:.8rem;text-transform:uppercase}
+
+/* ===== v19: korte versie (A-finaliteit), naar Mayer ===== */
+body.kort .kv,body.kort .kv-w{display:none!important}
+body.kort #inhoud .site-stap.alles .kv{display:revert!important}
+body.kort #inhoud .cp,body.kort #inhoud .kaart p,body.kort #inhoud li{font-size:1.08rem!important;line-height:1.65!important}
+.meer-knop{cursor:pointer;font:inherit;font-weight:800;font-size:.9rem;color:#06038D;background:#FFFFFF;border:2px dashed #95D600;border-radius:999px;padding:.5rem 1.1rem;margin:.4rem 0 1rem}
+.meer-knop:hover{background:#CCFF99}
+.woorden{border:6px solid #95D600;border-radius:28px;padding:1.1rem 1.3rem;margin:0 0 1rem}
+.woorden h3{margin:0 0 .6rem}
+.woorden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
+.woord{display:flex;gap:.7rem;align-items:flex-start}
+.woord i{flex:none;width:34px;height:34px;border-radius:50%;background:#06038D;color:#FFFFFF;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.woord b{display:block}.woord span{font-size:.92rem}
+.tm{white-space:nowrap}.tb-merk small{white-space:nowrap}
+@media (max-width:1300px) and (min-width:1001px){.tm{padding:.45rem .55rem;font-size:.86rem}.tb-merk b{font-size:1rem}}
+.tm.tekst{border:2px dashed #06038D}
+.tm.tekst.aan{background:#95D600;color:#06038D;border-style:solid;border-color:#95D600}
+.finaliteit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;border:2px solid #D9D9D9;border-radius:28px;padding:1.1rem 1.3rem;margin:0 0 1.4rem}
+.finaliteit p{margin:.2rem 0}
+.mod .aanb{display:inline-block;margin-left:.4rem;background:#95D600;color:#06038D;border-radius:999px;padding:.05rem .55rem;font-size:.72rem;font-weight:800;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -879,7 +899,7 @@ var MV=[
   '<ol class="stappenlijst"><li><b>AI-labels per fase.</b> Je leerkracht vult per fase het label in (bv. onderzoek, structuur, eerste versie, eindredactie). Jij noteert per fase waarvoor je AI gebruikte.</li><li><b>Mijn AI-gebruik.</b> Welke tool, waarvoor, je belangrijkste prompts, en wat je zelf deed en aanpaste.</li><li><b>Controle, bronnen en bewijs.</b> Hoe je controleerde, je bronvermelding, en screenshots met de relevante delen aangeduid. Je volledige chatgeschiedenis geef je nooit af.</li><li><b>Verklaring.</b> Binnen de afspraken gewerkt, en je kan het mondeling toelichten.</li></ol>'+
   '<div class="knoprij"><a class="hoofd" style="text-decoration:none;display:inline-block" href="AI-verantwoording-3e-graad.docx" download>Download de transparantieverklaring (Word)</a></div>'},
  {type:'vermelden',id:'vermelden',titel:'AI vermelden, stap voor stap'},
- {type:'info',id:'mv_hoger',titel:'Klaar voor het hoger onderwijs',html:
+ {type:'info',id:'mv_hoger',alleenVolledig:true,titel:'Klaar voor het hoger onderwijs',html:
   '<div class="kaart"><p>In het hoger onderwijs volstaat "ik heb AI gebruikt" niet. Je moet tonen welke tool je waarvoor gebruikte, wat je eigen inbreng was en hoe je controleerde. Wat je hier leert, gebruik je daar meteen.</p></div>'+
   '<div class="grid"><div class="kaart"><h3>KU Leuven</h3><p>Werkt vanaf 2026-2027 met een aparte <b>transparantieverklaring</b>, zoals het blad dat jij nu leert invullen.</p></div>'+
   '<div class="kaart"><h3>VUB</h3><p>Vraagt om AI-gebruik expliciet te vermelden, <b>prompts en output bij te houden</b>, en output niet zomaar over te nemen.</p></div>'+
@@ -1077,6 +1097,45 @@ var M9=[
  {type:'reflectie',id:'e_terug',titel:'Terugblik',vragen:[{k:'r1',q:'Wat leerde je over samenwerken met AI in een groep?'},{k:'r2',q:'Wat neem je mee naar het hoger onderwijs?'}]}
 ];
 
+/* ============ KORTE VERSIE (A-finaliteit) ============
+   Mayer: coherentie (bijzaken weg), signalering (kern blijft zichtbaar), segmentering (korte stappen),
+   pre-training (eerst de woorden), personalisering (je-vorm). */
+function isKort(){try{return localStorage.getItem('srp_tekst')==='kort';}catch(e){return false;}}
+function zetKort(a){try{localStorage.setItem('srp_tekst',a?'kort':'volledig');}catch(e){}document.body.classList.toggle('kort',!!a);}
+document.body.classList.toggle('kort',isKort());
+var AANBEVOLEN_A=['M1','M3','M5','M8','M7','M9'];
+var WOORDEN={
+ M1:[['AI','Een computer die leert uit voorbeelden en zelf patronen herkent.'],['Data','De voorbeelden waaruit AI leert.'],['Algoritme','De rekenregels die patronen zoeken.'],['Hallucinatie','Een antwoord dat AI verzint en dat niet klopt.']],
+ M2:[['Vaste regels','Een mens schrijft vooraf alle regels. De computer leert niets bij.'],['Machine learning','De computer leert zelf uit voorbeelden.'],['Neuraal netwerk','Veel kleine stapjes die samen één besluit nemen.'],['Trainingsdata','Alle voorbeelden waarmee AI geoefend heeft.']],
+ M3:[['Generatieve AI','AI die zelf tekst, beelden of geluid maakt.'],['Taalmodel','AI die woord voor woord voorspelt wat volgt.'],['Prompt','De opdracht die jij aan AI geeft.'],['Deepfake','Een nepbeeld, -video of -stem gemaakt met AI.']],
+ M4:[['Bias','Een vooroordeel in de data, dat AI overneemt.'],['Privacy','Je persoonlijke gegevens beschermen.'],['Persoonsgegevens','Je naam, foto, adres, punten …'],['Ethiek','Nadenken over wat eerlijk en juist is.']],
+ M5:[['AI-label','Zegt hoeveel AI je mag gebruiken bij een taak.'],['Schoolaccount','Aanmelden met je Sint-Rembert-account (schildje).'],['Copilot Chat','De AI-tool van de school.'],['Onregelmatigheid','AI gebruiken buiten de afspraken.']],
+ M8:[['Eigen werk','Wat je indient, moet je zelf kunnen uitleggen.'],['Transparant','Eerlijk zeggen wat AI deed.'],['Bron','Waar informatie echt vandaan komt.'],['Transparantieverklaring','Een blad waarop je je AI-gebruik noteert.']],
+ M6:[['Automatisering','Werk dat machines overnemen.'],['Hype','Veel lawaai, weinig waarheid.'],['AI Act','De Europese wet over AI.'],['Kansengelijkheid','Iedereen evenveel kansen geven.']],
+ M9:[['Onderzoeksvraag','De vraag die jullie willen beantwoorden.'],['AI-logboek','Een lijst van wanneer en hoe je AI gebruikte.'],['Bronnencheck','Controleren of iets echt klopt, met twee bronnen.'],['Procesgesprek','Een kort gesprek waarin je uitlegt hoe je werkte.']]
+};
+function woordenKaart(id){var w=WOORDEN[id];if(!w)return '';
+  return '<div class="woorden"><h3>Eerst de woorden</h3><div class="woorden-grid">'+w.map(function(x,i){return '<div class="woord"><i>'+(i+1)+'</i><span><b>'+x[0]+'</b>'+x[1]+'</span></div>';}).join('')+'</div></div>';}
+function inkorten(w){
+  if(!isKort()||!w)return;
+  var tekstOnly=function(el){return !el.querySelector('button,textarea,input,iframe,img,details,table,select,canvas,svg,[id]')&&!el.id&&!/^(BUTTON|TEXTAREA|INPUT|IFRAME|IMG|DETAILS|TABLE|SVG)$/.test(el.tagName);};
+  var kids=[].slice.call(w.children),cp=0,ib=0,verborgen=0;
+  kids.forEach(function(el){
+    if(el.matches('h2,.s-badge,.nw,.na-film,.video-optie,.stel'))return;
+    if(!tekstOnly(el))return;
+    if(el.matches('p.cp')){cp++;if(cp===1)return;}
+    else if(el.matches('.ib')){ib++;if(ib===1)return;}
+    else if(el.matches('h3'))return;
+    el.classList.add('kv');verborgen++;
+  });
+  kids.forEach(function(el,i){if(!el.matches('h3'))return;var j=i+1,alles=true,iets=false;
+    while(j<kids.length&&!kids[j].matches('h3,h2')){iets=true;if(!kids[j].classList.contains('kv'))alles=false;j++;}
+    if(iets&&alles)el.classList.add('kv');});
+  if(verborgen){var b=document.createElement('button');b.type='button';b.className='meer-knop';b.textContent='+ Toon alle uitleg';
+    b.onclick=function(){w.classList.toggle('alles');b.textContent=w.classList.contains('alles')?'− Toon minder uitleg':'+ Toon alle uitleg';};
+    w.appendChild(b);}
+}
+
 
 var TITELS={};
 function titelDia(m){return {type:'titel',id:'titel_'+m.id,titel:''};}
@@ -1096,7 +1155,7 @@ function lData(){var d=lees(sleutel(),null)||{};d.keuze=d.keuze||[];d.pos=d.pos|
 function lBewaar(d){schrijf(sleutel(),d);}
 function antwoord(id,v){var d=lData();if(v===undefined)return d.a[id];d.a[id]=v;lBewaar(d);}
 function bewaarPos(){var d=lData(),m=S.mods[S.mi];if(m)d.pos[m.id]=S.si;lBewaar(d);}
-function stappenVan(id){return (S.rol==='lk'?KLAS[id]:STAPPEN[id])||[];}
+function stappenVan(id){var l=(S.rol==='lk'?KLAS[id]:STAPPEN[id])||[];return isKort()?l.filter(function(s){return !s.alleenVolledig;}):l;}
 var KORT={M9:'Een onderzoek in groep, met AI-logboek, bronnencheck en procesgesprek.',M1:'Wat AI is, waar je het tegenkomt en waar het fout loopt.',M2:'Van vaste regels tot deep learning: hoe AI leert.',M3:'Tekst en beeld maken met AI, en sterk prompten.',M4:'Bias, deepfakes, privacy en energie.',M5:'De AI-labels en de afspraken op school.',M8:'Transparant werken: AI vermelden, stap voor stap, en de link met het hoger onderwijs.',M6:'Jobs, regels, trends en jouw visie op AI.',M7:'Oefenen op het Copilot-leerplatform: studeren en leren met Copilot Chat.'};
 
 /* ============ START ============ */
@@ -1108,12 +1167,14 @@ function start(){
   app.innerHTML='<div class="nhero"><div>'+CHEVS+'<p class="kicker">3e graad · 5e en 6e jaar</p><h2>AI-cursus</h2>'+
    '<p class="lead">Bijna iedereen gebruikt AI. Het verschil zit in <mark>hoe goed</mark> je het gebruikt: kritisch, eerlijk en zo dat je er echt van leert. Dat vraagt ook het hoger onderwijs straks van je.</p>'+
    '<div class="knoprij"><button class="tweede" id="leeswaarom">Lees waarom we dit doen</button><button class="tweede" id="naarvideos">Bekijk de video\u2019s</button></div></div>'+BEELD+'</div>'+cplKaart()+
+   '<div class="finaliteit"><div><p><b>Korte versie</b> '+(isKort()?'staat aan':'')+'</p><p class="klein">Minder tekst, eerst de kernwoorden, meer doen en kijken. Handig voor de A-finaliteit, of als je liever kort leest. Alle uitleg blijft één klik verder.</p></div><button class="'+(isKort()?'hoofd':'tweede')+'" id="kortknop">'+(isKort()?'Korte versie: aan':'Zet korte versie aan')+'</button></div>'+
    '<h2 style="margin-top:1.4rem" id="kiesrol">Wie ben jij?</h2>'+
    '<div class="grid" style="grid-template-columns:1fr">'+
    '<button class="keuze" id="kLl">'+ICO_LL+'<span>Ik ben leerling<small>Kies zelf welke modules je volgt, op je eigen tempo.</small></span></button>'+
    '<button class="keuze" id="kLk">'+ICO_LK+'<span>Ik ben leerkracht<small>Kies je modules en geef de les met een geleide presentatie.</small></span></button></div>';
   document.getElementById('leeswaarom').onclick=function(){toonPagina('waarom');};
   document.getElementById('naarvideos').onclick=function(){toonPagina('videos');};
+  document.getElementById('kortknop').onclick=function(){zetKort(!isKort());start();};
   document.getElementById('kLl').onclick=function(){S.rol='ll';var d=lData();d.keuze.length?overzicht():kiesModules();};
   document.getElementById('kLk').onclick=function(){S.rol='lk';var d=lData();d.keuze.length?overzicht():kiesModules();};
 }
@@ -1126,11 +1187,13 @@ function kiesModules(){
   var h='<div class="topbalk">'+rolBadge()+'</div><h2>'+(S.rol==='lk'?'Welke modules geef je?':'Welke modules wil je volgen?')+'</h2>'+
    '<p>'+(S.rol==='lk'?'Je kan dit later altijd aanpassen. Per module krijg je een geleide presentatie met notities.':'Kies wat je wil leren. Je kan later altijd modules toevoegen.')+'</p>';
   MODULES.forEach(function(m,i){
-    h+='<label class="mod"><input type="checkbox" value="'+m.id+'"'+(kz.indexOf(m.id)>-1?' checked':'')+'><span><b>'+'Module '+(i+1)+' · '+esc(m.titel)+'</b><small>'+esc(KORT[m.id]||'')+(d.klaar.indexOf(m.id)>-1?' · ✓ afgerond':'')+'</small></span></label>';});
-  h+='<div class="knoprij"><button class="tweede" id="alles">Alles aanvinken</button><button class="hoofd" id="ok">Verder</button><button class="tweede" id="terug">← Terug</button></div>';
+    h+='<label class="mod"><input type="checkbox" value="'+m.id+'"'+(kz.indexOf(m.id)>-1?' checked':'')+'><span><b>'+'Module '+(i+1)+' · '+esc(m.titel)+'</b>'+(isKort()&&AANBEVOLEN_A.indexOf(m.id)>-1?'<span class="aanb">Aanbevolen</span>':'')+'<small>'+esc(KORT[m.id]||'')+(d.klaar.indexOf(m.id)>-1?' · ✓ afgerond':'')+'</small></span></label>';});
+  if(isKort())h+='';
+  h+='<div class="knoprij">'+(isKort()?'<button class="tweede" id="aanb">Kies de aanbevolen modules</button>':'')+'<button class="tweede" id="alles">Alles aanvinken</button><button class="hoofd" id="ok">Verder</button><button class="tweede" id="terug">← Terug</button></div>';
   app.innerHTML=h;
   var sync=function(){app.querySelectorAll('.mod input').forEach(function(i){i.parentNode.classList.toggle('aan',i.checked);});};
   app.querySelectorAll('.mod input').forEach(function(i){i.onchange=sync;});sync();
+  if(document.getElementById('aanb'))document.getElementById('aanb').onclick=function(){app.querySelectorAll('.mod input').forEach(function(i){i.checked=AANBEVOLEN_A.indexOf(i.value)>-1;});sync();};
   document.getElementById('alles').onclick=function(){app.querySelectorAll('.mod input').forEach(function(i){i.checked=true;});sync();};
   document.getElementById('terug').onclick=start;
   document.getElementById('ok').onclick=function(){
@@ -1155,7 +1218,7 @@ function openModule(){ if(S.mods[S.mi]&&S.mods[S.mi].id==='M7'){S.si=0;toonStap(
 function moduleIntro(){
   var m=S.mods[S.mi];huidigeStap=null;nav('mod:'+m.id);kruimel(['Modules','Module '+(MODULES.indexOf(m)+1)+' · '+m.titel,'Inleiding']);
   app.innerHTML='<div class="topbalk">'+rolBadge()+'</div>'+
-   '<h2>'+esc(m.titel)+'</h2><div class="kaart"><h3>Na deze module kan ik:</h3><ul>'+(DOELEN[m.id]||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><p class="klein">'+stappenVan(m.id).length+' stappen</p></div>'+
+   '<h2>'+esc(m.titel)+'</h2>'+woordenKaart(m.id)+'<div class="kaart"><h3>Na deze module kan ik:</h3><ul>'+(DOELEN[m.id]||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><p class="klein">'+stappenVan(m.id).length+' stappen</p></div>'+
    (m.id==='M5'?'<div class="kaart twijfel"><p><b>Kijk eerst naar het label.</b> Geen label = geen AI. Twijfel je? Vraag het vóór je begint. Hoe je AI vermeldt: <a class="link" href="'+LABELSITE+'" target="_blank" rel="noopener">AI vermelden, stap voor stap ↗</a></p></div>':'')+
    '<div class="knoprij"><button class="hoofd" id="go">Start</button><button class="tweede" id="ov">← Mijn modules</button></div>';
   document.getElementById('go').onclick=function(){S.si=0;bewaarPos();toonStap();};
@@ -1266,7 +1329,7 @@ function nav(actief){
   rolOnthouden();
   var d=S.rol?lData():{keuze:[],klaar:[],pos:{}};
   var tb=document.querySelector('.topbar');
-  var menu=[['start','Start'],['modules',S.rol==='lk'?'Mijn lessen':'Mijn modules'],['copilot','Copilot-leerplatform ↗'],['videos','Video\u2019s'],['vermelden','AI vermelden'],['docs','Documenten'],['waarom','Waarom?']];
+  var menu=[['start','Start'],['modules',S.rol==='lk'?'Mijn lessen':'Mijn modules'],['copilot','Leerplatform ↗'],['videos','Video\u2019s'],['vermelden','AI vermelden'],['docs','Documenten'],['waarom','Waarom?'],['tekst','Korte tekst']];
   var actTop=(actief&&actief.indexOf('mod:')===0)||actief==='wijzig'?'modules':actief;
   var modsHtml=MODULES.map(function(m,i){
     var gek=d.keuze.indexOf(m.id)>-1,klaar=d.klaar.indexOf(m.id)>-1,st=S.rol?stappenVan(m.id).length:0,p=d.pos[m.id]||0;
@@ -1274,7 +1337,7 @@ function nav(actief){
     var sub=!S.rol?'':(klaar&&S.rol==='ll'?'✓ afgerond':(gek?(p>0?(S.rol==='lk'?'dia ':'stap ')+(p+1)+' van '+st:'nog niet gestart'):'niet gekozen'));
     return '<button class="zi'+(gek?' gekozen':(S.rol?' niet':''))+(klaar&&S.rol==='ll'?' klaar':'')+('mod:'+m.id===actief?' aan':'')+'" data-mod="'+m.id+'"><span class="nr">'+(klaar&&S.rol==='ll'?'✓':(i+1))+'</span><span class="zt">'+esc(m.titel)+(sub?'<small>'+sub+'</small>':'')+(S.rol&&gek&&!klaar&&p>0?'<span class="zp"><i style="width:'+pct+'%"></i></span>':'')+'</span></button>';}).join('');
   var rolTxt=S.rol?(S.rol==='lk'?'Leerkracht':'Leerling'):'';
-  document.getElementById('tbmenu').innerHTML=menu.map(function(x){return '<button class="tm'+(x[0]===actTop?' aan':'')+(x[0]==='copilot'?' cpl':'')+'" data-nav="'+x[0]+'">'+x[1]+'</button>';}).join('')+
+  document.getElementById('tbmenu').innerHTML=menu.map(function(x){return '<button class="tm'+(x[0]===actTop?' aan':'')+(x[0]==='copilot'?' cpl':'')+(x[0]==='tekst'?' tekst'+(isKort()?' aan':''):'')+'" data-nav="'+x[0]+'">'+x[1]+'</button>';}).join('')+
     '<div class="tb-mods"><p class="zij-label" style="color:#06038D">Modules</p>'+modsHtml+'</div>'+
     '<div class="tb-mobrol">'+(S.rol?'Je werkt als '+rolTxt.toLowerCase()+' <button data-nav="rol">Wissel van rol</button>':'Kies op de startpagina wie je bent.')+'</div>';
   document.getElementById('tbrol').innerHTML=S.rol?'<span class="rp">'+rolTxt+'</span><button data-nav="rol">Wissel</button>':'';
@@ -1284,6 +1347,7 @@ function nav(actief){
     if(huidigeStap&&huidigeStap.bijVerlaten)try{huidigeStap.bijVerlaten();}catch(e){}
     var v=b.dataset.nav;sluit();
     if(v==='copilot'){window.open(CPL,'_blank','noopener');return;}
+    if(v==='tekst'){zetKort(!isKort());if(huidigeStap&&S.mods[S.mi]){var st=stappenVan(S.mods[S.mi].id);if(S.si>=st.length)S.si=st.length-1;toonStap();}else if(S.rol)overzicht();else start();return;}
     if(v==='start')start();else if(v==='rol'){S.rol=null;rolOnthouden();start();}
     else if(v==='modules'){if(S.rol)overzicht();else start();}
     else if(v==='wijzig')kiesModules();else toonPagina(v);top();};});
@@ -1337,7 +1401,7 @@ function waaromHtml(){
    '<div><b>Bewijs</b><p>Je AI-logboek en een procesgesprek of mondelinge verdediging.</p></div></div>'+
   '<h3 class="sec">Wat je kan op het einde van het 6e jaar</h3><div class="doelen">'+
    DOELEN3.map(function(d,i){return '<div class="doel"><span class="dn">'+(i+1)+'</span><p class="dt">'+d[0]+'</p><p>'+d[1]+'</p><p class="dm">'+modNamen(d[2])+'</p></div>';}).join('')+'</div>'+
-  '<h3 class="sec">Klaar voor het hoger onderwijs</h3><div class="hoger">'+HOGER.map(function(h){return '<div><b>'+h[0]+'</b><p>'+h[1]+'</p></div>';}).join('')+'</div>'+
+  '<h3 class="sec kv-w">Klaar voor het hoger onderwijs</h3><div class="hoger kv-w">'+HOGER.map(function(h){return '<div><b>'+h[0]+'</b><p>'+h[1]+'</p></div>';}).join('')+'</div>'+
   '<h3 class="sec">Onze vier kernprincipes</h3><div class="principes">'+
    '<div><b>De mens blijft centraal</b><p>Jij stelt de vraag en jij beslist. AI vervangt je eigen denken niet.</p></div>'+
    '<div><b>Meerwaarde</b><p>Gebruik AI enkel als het echt helpt. Kan het even goed zonder, dan liever zonder.</p></div>'+
@@ -1547,7 +1611,7 @@ RENDER.reflectie=function(el,stap){
   stap.verplicht=function(){var x=antwoord(stap.id)||{};return VR.every(function(v){return (x[v.k]||'').trim().length>=(v.min||10);});};
   stap.melding=VR.some(function(v){return v.min>100;})?'Schrijf eerst je visie (minstens een volledige paragraaf) en beantwoord de tweede vraag.':'Beantwoord eerst de vragen.';
 };
-RENDER.info=function(el,stap){el.innerHTML=stap.html;};
+RENDER.info=function(el,stap){el.innerHTML=stap.html;if(isKort())el.querySelectorAll('.bron').forEach(function(b){b.classList.add('kv');});};
 RENDER.paginafn=function(el,stap){
   var w=document.createElement('div');w.className='mc-content site-stap';w.id=stap.cid;el.appendChild(w);
   try{window[stap.fn]();}catch(e){console.error(e);}
@@ -1576,6 +1640,7 @@ RENDER.site=function(el,stap){
     v.parentNode.insertBefore(d,v);d.appendChild(body);body.appendChild(v);
     body.insertAdjacentHTML('beforeend',voKnoppen(fr?fr.dataset.src:'',tt)+naFilm(vid0));
   });
+  inkorten(w);
   /* discussievragen als stellingen, antwoord om uit te vouwen */
   w.querySelectorAll('.disc-card').forEach(function(k,i){
     var q=k.querySelector('.disc-q'),a=k.querySelector('.disc-a');if(!q)return;
